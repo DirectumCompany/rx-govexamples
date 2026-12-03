@@ -33,25 +33,14 @@ namespace GD.MainEDMS.Server.PrepareDraftActionItemTaskBlocks
                                                                                                        j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
                                                                                                        Equals(j.Performer, _obj.ParentActionItemTask.Assignee));
       if (executionAssignment != null)
-        executionAssignment.AssignmentStatusGD = GD.MainSolution.ActionItemExecutionAssignment.AssignmentStatusGD.ReviewDraftGD;
+        executionAssignment.HideAssignmentGD = true;
       
-      var document = _obj.MainDocumentGroup.OfficialDocuments.FirstOrDefault();
       var performer = assignment.Performer;
-      
-      if (document != null)
-      {
-        Sungero.Docflow.PublicFunctions.OfficialDocument.GrantAccessRightsToActionItemAttachment(document, Sungero.Company.Employees.As(performer));
-        Sungero.Docflow.PublicFunctions.Module.SynchronizeAddendaAndAttachmentsGroup(_obj.AddendumGroup, document);
-      }
       
       // Выдать права на основную задачу на рассмотрение.
       if (Sungero.RecordManagement.DocumentReviewTasks.Is(_obj.MainTask) && !_obj.MainTask.AccessRights.CanUpdate(performer))
       {
         _obj.MainTask.AccessRights.Grant(performer, DefaultAccessRightsTypes.Change);
-        
-        if (!_obj.MainTask.AccessRights.CanUpdate(performer))
-          _obj.MainTask.AccessRights.Grant(performer, DefaultAccessRightsTypes.Change);
-        
         _obj.MainTask.AccessRights.Save();
       }
       else
@@ -81,7 +70,7 @@ namespace GD.MainEDMS.Server.PrepareDraftActionItemTaskBlocks
       if (executionAssignment != null && assignment.Result == MainSolution.PrepareDraftActionItemAssignment.Result.Explored)
         executionAssignment.Complete(Sungero.RecordManagement.ActionItemExecutionAssignment.Result.Done);
       else if (executionAssignment != null && assignment.Result != MainSolution.PrepareDraftActionItemAssignment.Result.SendForReview)
-        executionAssignment.AssignmentStatusGD = GD.MainSolution.ActionItemExecutionAssignment.AssignmentStatusGD.InWorkGD;
+        executionAssignment.HideAssignmentGD = false;
       
       if (assignment.Result == MainSolution.PrepareDraftActionItemAssignment.Result.SendForExecute)
         GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.StartActionItemsFromDraft(draftActionItem, assignment);

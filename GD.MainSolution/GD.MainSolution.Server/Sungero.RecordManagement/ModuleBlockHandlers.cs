@@ -51,7 +51,7 @@ namespace GD.MainSolution.Module.RecordManagement.Server.RecordManagementBlocks
                                                                                           j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
                                                                                           Equals(j.Performer, actionItemTask.Assignee));
         if (executionAssignment != null)
-          executionAssignment.AssignmentStatusGD = GD.MainSolution.ActionItemExecutionAssignment.AssignmentStatusGD.ReviewDraftGD;
+          executionAssignment.HideAssignmentGD = true;
         
         if (actionItemTask.DraftActionItemGD != null)
         {
@@ -79,13 +79,13 @@ namespace GD.MainSolution.Module.RecordManagement.Server.RecordManagementBlocks
           if (assignment.Result == DocumentReviewAssignment.Result.Informed)
           {
             executionAssignment.Complete(MainSolution.ActionItemExecutionAssignment.Result.Done);
-            executionAssignment.AssignmentStatusGD = GD.MainSolution.ActionItemExecutionAssignment.AssignmentStatusGD.InWorkGD;
+            executionAssignment.HideAssignmentGD = false;
           }
           
           if (assignment.Result == DocumentReviewAssignment.Result.DraftResApprove)
           {
             GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.StartActionItemsFromDraft(ActionItemExecutionTasks.As(_obj).DraftActionItemGD, executionAssignment);
-            executionAssignment.AssignmentStatusGD = GD.MainSolution.ActionItemExecutionAssignment.AssignmentStatusGD.InWorkGD;
+            executionAssignment.HideAssignmentGD = false;
           }
         }
       }

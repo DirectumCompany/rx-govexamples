@@ -122,7 +122,7 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
     {
       if (Functions.ActionItemExecutionTask.GetSecretary(Employees.As(assignment.Performer)) != null)
       {
-        ActionItemExecutionAssignments.As(assignment).AssignmentStatusGD = GD.MainSolution.ActionItemExecutionAssignment.AssignmentStatusGD.PrepareDraftGD;
+        ActionItemExecutionAssignments.As(assignment).HideAssignmentGD = true;
         assignment.IsRead = true;
       }
       base.ExecuteActionItemBlockStartAssignment(assignment);
@@ -157,7 +157,7 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
       if (_obj.WasCorrectionsGD != true && executionAssignment != null && assignment.Result == MainSolution.PrepareDraftActionItemAssignment.Result.Explored)
         executionAssignment.Complete(Sungero.RecordManagement.ActionItemExecutionAssignment.Result.Done);
       else if (executionAssignment != null && assignment.Result != MainSolution.PrepareDraftActionItemAssignment.Result.SendForReview)
-        executionAssignment.AssignmentStatusGD = GD.MainSolution.ActionItemExecutionAssignment.AssignmentStatusGD.InWorkGD;
+        executionAssignment.HideAssignmentGD = false;
       
       if (assignment.Result == MainSolution.PrepareDraftActionItemAssignment.Result.SendForExecute)
         GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.StartActionItemsFromDraft(ActionItemExecutionTasks.As(assignment.Task).DraftActionItemGD, assignment);
@@ -173,7 +173,7 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
                                                                                         j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
                                                                                         Equals(j.Performer, _obj.Assignee));
       if (executionAssignment != null)
-        executionAssignment.AssignmentStatusGD = GD.MainSolution.ActionItemExecutionAssignment.AssignmentStatusGD.ReviewDraftGD;
+        executionAssignment.HideAssignmentGD = true;
       
       if (_obj.DraftActionItemGD != null)
       {
