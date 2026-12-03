@@ -64,7 +64,6 @@
       "SmallIconName": "Action_CreateCoverLettersForTransfer_small_bc754e320ab24737949207c946d350ed.png"
     }
   ],
-  "AllowAddExecutionResults": true,
   "AssociatedGuid": "6612c40d-21b4-4141-9365-53bad0270059",
   "AttachmentGroups": [
     {
@@ -130,6 +129,7 @@
   ],
   "BaseGuid": "91cbfdc8-5d5d-465e-95a4-3235b8c01d5b",
   "CanBeNavigationPropertyType": true,
+  "CanBeUsedInIntegration": false,
   "CreationAreaMetadata": {
     "NameGuid": "5c1f535b-b4ea-44b0-98c3-774869317e7f",
     "Name": "CreationArea",
@@ -159,6 +159,8 @@
   "HandledEvents": [
     "CreatedServer"
   ],
+  "HideFromCreationArea": true,
+  "HideFromNavigationEditorCreationArea": true,
   "IconResourcesKeys": [],
   "IntegrationServiceName": "MainEDMSPrepareDraftActionItemAssignment",
   "IsVisibleThreadText": true,
@@ -166,7 +168,10 @@
   "NeverLinkToParentWhenCreated": true,
   "OperationsClass": "",
   "Overridden": [
-    "AllowAddExecutionResults"
+    "AllowAddExecutionResults",
+    "HideFromCreationArea",
+    "HideFromNavigationEditorCreationArea",
+    "CanBeUsedInIntegration"
   ],
   "Properties": [
     {
@@ -199,7 +204,11 @@
       "$type": "Sungero.Metadata.BooleanPropertyMetadata, Sungero.Metadata",
       "NameGuid": "79bca23b-4afc-4666-b43a-797b917488c1",
       "Name": "NeedAbortChildActionItems",
+      "CanBeSearch": false,
       "Code": "NeedAbortChild",
+      "IsEnabled": false,
+      "IsShowedInList": false,
+      "IsVisibility": false,
       "ListDataBinderTypeName": "Sungero.Presentation.CommonDataBinders.BooleanEditorToBooleanBinder",
       "PreviousPropertyGuid": "e349ae2e-71f9-4f87-be0b-bbec6f60edbe"
     }

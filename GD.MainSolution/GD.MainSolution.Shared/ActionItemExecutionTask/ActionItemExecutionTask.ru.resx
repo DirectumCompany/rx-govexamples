@@ -77,7 +77,7 @@
     <value>Рассмотрите проект поручения:</value>
   </data>
   <data name="AssistantPreparesActionItem" xml:space="preserve">
-    <value>Помощник готовит проект поручения</value>
+    <value>Помощник, который готовит проект поручения</value>
   </data>
   <data name="DraftOrderIsBlocked" xml:space="preserve">
     <value>Проект поручения заблокирован пользователем {0}. Скорректируйте его позднее.</value>
