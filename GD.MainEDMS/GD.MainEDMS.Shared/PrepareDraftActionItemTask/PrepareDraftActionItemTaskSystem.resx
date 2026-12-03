@@ -100,9 +100,6 @@
   <data name="Block_c0e4486e050943aa8b216dd435a9cb97" xml:space="preserve">
     <value>Prepare draft action item assignment</value>
   </data>
-  <data name="Property_DraftActionItem" xml:space="preserve">
-    <value>Draft action item</value>
-  </data>
   <data name="Block_a9c4fc9a212545b4bb042c326df7fdf9" xml:space="preserve">
     <value>Delete draft resolution</value>
   </data>

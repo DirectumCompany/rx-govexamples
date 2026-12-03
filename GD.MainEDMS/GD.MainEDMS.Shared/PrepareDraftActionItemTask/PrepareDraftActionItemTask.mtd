@@ -100,6 +100,7 @@
   ],
   "CanBeNavigationPropertyType": true,
   "CanBeSearch": true,
+  "CanBeUsedInIntegration": false,
   "CreationAreaMetadata": {
     "NameGuid": "8d829390-c6cf-4b00-b846-412f2d086650",
     "Name": "CreationArea",
@@ -140,7 +141,9 @@
     "UseSchemeFromSettings",
     "IsAutoCreated",
     "HideFromNavigationEditorCreationArea",
-    "HideFromCreationArea"
+    "HideFromCreationArea",
+    "CanBeUsedInIntegration",
+    "ShowTypeNameInThread"
   ],
   "Properties": [
     {
@@ -155,33 +158,25 @@
     },
     {
       "$type": "Sungero.Metadata.NavigationPropertyMetadata, Sungero.Metadata",
-      "NameGuid": "d445f857-895d-49b1-a684-b5a24d1dac3d",
-      "Name": "DraftActionItem",
-      "CanBeSearch": false,
-      "Code": "DraftActionIte",
-      "EntityGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
-      "IsEnabled": false,
-      "IsShowedInList": false,
-      "IsVisibility": false,
-      "ListDataBinderTypeName": "Sungero.Presentation.CommonDataBinders.DropDownEditorToNavigationBinder",
-      "PreviousPropertyGuid": "3364c324-c4c4-4ccb-a81c-53653255a022"
-    },
-    {
-      "$type": "Sungero.Metadata.NavigationPropertyMetadata, Sungero.Metadata",
       "NameGuid": "40263689-95eb-45f8-b1b2-78fc4c69ffbf",
       "Name": "ParentActionItemTask",
       "CanBeSearch": false,
       "Code": "ParActionItem",
       "EntityGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
       "IsEnabled": false,
+      "IsRequired": true,
       "IsShowedInList": false,
       "IsVisibility": false,
       "ListDataBinderTypeName": "Sungero.Presentation.CommonDataBinders.DropDownEditorToNavigationBinder",
-      "PreviousPropertyGuid": "d445f857-895d-49b1-a684-b5a24d1dac3d"
+      "PreviousPropertyGuid": "3364c324-c4c4-4ccb-a81c-53653255a022"
     }
   ],
   "PublicStructures": [],
-  "ResourcesKeys": [],
+  "ResourcesKeys": [
+    "PrepareDraftActionItemAssignmentDefaultSubject",
+    "FinalizeDraftOrderActionItem",
+    "PrepareDraftOrder"
+  ],
   "RibbonCardMetadata": {
     "NameGuid": "89b02c57-69f3-49e0-9272-512e30eab098",
     "Name": "RibbonCard",
@@ -211,6 +206,7 @@
     ],
     "VersionsCounter": 1
   },
+  "ShowTypeNameInThread": true,
   "UseSchemeFromSettings": true,
   "Versions": [
     {

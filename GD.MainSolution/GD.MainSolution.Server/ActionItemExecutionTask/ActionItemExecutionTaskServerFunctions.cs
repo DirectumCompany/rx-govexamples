@@ -77,17 +77,6 @@ namespace GD.MainSolution.Server
         }
       }
     }
-    /// <summary>
-    /// Получить тему по умолчанию для задания "Подготовка проекта поручения".
-    /// </summary>
-    /// <param name="task">Задача на исполнение поручения.</param>
-    /// <returns>Тема для задания "Подготовка проекта поручения".</returns>
-    [ExpressionElement("PrepareDraftActionItemAssignmentDefaultSubject", "")]
-    public static string GetPrepareDraftActionItemAssignmentDefaultSubject(IActionItemExecutionTask task)
-    {
-      var subject = task.DraftActionItemGD != null ? ActionItemExecutionTasks.Resources.FinalizeDraftOrderActionItem : ActionItemExecutionTasks.Resources.PrepareDraftOrder;
-      return Sungero.RecordManagement.Shared.ActionItemExecutionTaskFunctions.GetActionItemExecutionSubject(task, subject);
-    }
     
     /// <summary>
     /// Вернуть помощника по задаче на исполнение поручения, который готовит проект резолюции.

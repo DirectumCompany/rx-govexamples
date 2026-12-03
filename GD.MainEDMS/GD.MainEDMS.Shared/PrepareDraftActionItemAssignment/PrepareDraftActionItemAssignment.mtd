@@ -156,6 +156,9 @@
     }
   ],
   "FormViewUuid": "43c7ad68-e3d9-4988-8c74-46a32d7b412c",
+  "HandledEvents": [
+    "CreatedServer"
+  ],
   "IconResourcesKeys": [],
   "IntegrationServiceName": "MainEDMSPrepareDraftActionItemAssignment",
   "IsVisibleThreadText": true,

@@ -14,13 +14,14 @@ namespace GD.MainEDMS.Server.MainEDMSBlocks
     {
       var task = createdTasks.FirstOrDefault();
       if (task != null)
-        _block.OutProperties.OutDraftActionItemTask = GD.MainSolution.ActionItemExecutionTasks.As(task.DraftActionItem);
+        _block.OutProperties.OutDraftActionItemTask = GD.MainSolution.ActionItemExecutionTasks.As(task.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault());
     }
 
     public virtual void PrepareDraftActionItemTaskBlockStartTask(GD.MainEDMS.IPrepareDraftActionItemTask task)
     {
       task.ParentActionItemTask = _block.ParentActionItemTask;
-      task.DraftActionItem = _block.InDraftActionItemTask;
+      if (_block.InDraftActionItemTask != null)
+        task.DraftActionItemGroup.ActionItemExecutionTasks.Add(_block.InDraftActionItemTask);
     }
   }
 

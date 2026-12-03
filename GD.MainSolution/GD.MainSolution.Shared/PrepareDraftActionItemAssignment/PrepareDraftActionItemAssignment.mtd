@@ -177,6 +177,9 @@
     }
   ],
   "FormViewUuid": "5fac5d21-8046-436d-8303-5c95a3fcf15f",
+  "HandledEvents": [
+    "CreatedServer"
+  ],
   "IconResourcesKeys": [],
   "IntegrationServiceName": "MainSolutionAssignment",
   "IsVisibleThreadText": true,

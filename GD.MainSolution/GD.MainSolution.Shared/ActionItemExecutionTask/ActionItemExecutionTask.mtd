@@ -694,6 +694,23 @@
       "ReturnTypeFullName": "GD.CitizenRequests.IOutgoingRequestLetter, Sungero.Domain.Interfaces"
     },
     {
+      "Name": "GetActionItemExecutionSubjectGD",
+      "Parameters": [
+        {
+          "Name": "task",
+          "ParameterType": "global::GD.MainSolution.IActionItemExecutionTask",
+          "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "beginningSubject",
+          "ParameterType": "CommonLibrary.LocalizedString"
+        }
+      ],
+      "Placement": "Shared",
+      "ReturnType": "global::System.String",
+      "ReturnTypeFullName": "System.String"
+    },
+    {
       "Name": "GetSubActionItemExecutions",
       "IsRemote": true,
       "Parameters": [
@@ -764,12 +781,9 @@
     "PrepareDraftActionItem",
     "PerformerDeadlineLessThenTodayCorrectIt",
     "CoexecutorDeadlineLessThenTodayCorrectIt",
-    "PrepareDraftActionItemAssignmentDefaultSubject",
     "DocumentReviewAssignmentDefaultSubject",
-    "PrepareDraftOrder",
     "ReviewDraftActionItem",
     "AssistantPreparesActionItem",
-    "FinalizeDraftOrderActionItem",
     "DraftOrderIsBlocked"
   ],
   "RibbonCardMetadata": {
