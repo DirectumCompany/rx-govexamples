@@ -26,17 +26,6 @@
     },
     {
       "$type": "Sungero.Workflow.Shared.ExecutionResultActionMetadata, Sungero.Workflow.Shared",
-      "NameGuid": "15a894ef-15aa-4bae-a5d2-7d25aee7dbaf",
-      "Name": "Forward",
-      "GenerateHandler": true,
-      "IsAncestorMetadata": true,
-      "Overridden": [
-        "GenerateHandler"
-      ],
-      "PreviousExecutionResultActionGuid": "e828e833-64a4-4460-8582-922497b89ed9"
-    },
-    {
-      "$type": "Sungero.Workflow.Shared.ExecutionResultActionMetadata, Sungero.Workflow.Shared",
       "NameGuid": "c2996fb7-6d2d-45db-9286-5ed4d7f76acf",
       "Name": "DraftResRework",
       "GenerateHandler": true,
