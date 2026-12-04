@@ -170,7 +170,7 @@ namespace GD.MainSolution.Server
         foreach (var prepareDraftTask in allPrepareDraft)
         {
           prepareDraftTask.DraftActionItemGroup.ActionItemExecutionTasks.Clear();
-          prepareDraft.Save();
+          prepareDraftTask.Save();
         }
         
         var assistant = GetSecretary(Sungero.Company.Employees.As(performer));
