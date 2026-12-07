@@ -67,13 +67,13 @@ namespace GD.MainEDMS.Server.PrepareDraftActionItemTaskBlocks
                                                                                                         j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
                                                                                                         Equals(j.Performer, _obj.ParentActionItemTask.Assignee));
       
-      if (executionAssignment != null && assignment.Result == MainSolution.PrepareDraftActionItemAssignment.Result.Explored)
+      if (executionAssignment != null && assignment.Result == MainEDMS.PrepareDraftActionItemAssignment.Result.Explored)
         executionAssignment.Complete(Sungero.RecordManagement.ActionItemExecutionAssignment.Result.Done);
-      else if (executionAssignment != null && assignment.Result != MainSolution.PrepareDraftActionItemAssignment.Result.SendForReview)
+      else if (executionAssignment != null && assignment.Result != MainEDMS.PrepareDraftActionItemAssignment.Result.SendForReview)
         executionAssignment.HideAssignmentGD = false;
       
-      if (assignment.Result == MainSolution.PrepareDraftActionItemAssignment.Result.SendForExecute)
-        GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.StartActionItemsFromDraft(draftActionItem, assignment);
+      if (assignment.Result == MainEDMS.PrepareDraftActionItemAssignment.Result.SendForExecute)
+        GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.StartActionItemsFromDraft(draftActionItem);
       
       // Рекурсивно прекратить подзадачи.
       if (assignment.NeedAbortChildActionItems ?? false)
@@ -83,7 +83,7 @@ namespace GD.MainEDMS.Server.PrepareDraftActionItemTaskBlocks
     public virtual void PrepareDraftActionItemAssignmentBlockEnd(System.Collections.Generic.IEnumerable<GD.MainEDMS.IPrepareDraftActionItemAssignment> createdAssignments)
     {
       var assignment = createdAssignments.OrderByDescending(a => a.Created).FirstOrDefault();
-      if (assignment != null && assignment.Result == MainSolution.PrepareDraftActionItemAssignment.Result.SendForExecute)
+      if (assignment != null && assignment.Result == MainEDMS.PrepareDraftActionItemAssignment.Result.SendForExecute)
       {
         var actionItem = assignment.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault();
         GD.MainSolution.PublicFunctions.ActionItemExecutionTask.TransferEndBlockActionForExecution(_obj.ParentActionItemTask, MainSolution.ActionItemExecutionTasks.As(actionItem));

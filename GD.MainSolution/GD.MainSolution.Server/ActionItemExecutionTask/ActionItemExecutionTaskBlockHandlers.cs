@@ -78,21 +78,6 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
         Logger.DebugFormat("ExecuteActionItemBlockCompleteAssignment without secretaries as task id {0}", _obj.Id.ToString());
         base.ExecuteActionItemBlockCompleteAssignment(assignment);
       }
-      
-      // Выполнить задание на подготовку проекта резолюции помощником руководителя.
-      var assistant = Functions.ActionItemExecutionTask.GetSecretary(Employees.As(assignment.Performer));
-      var prepareDraft = PrepareDraftActionItemAssignments.GetAll(x => Equals(x.Task, assignment.Task) &&
-                                                                  Equals(x.Performer, assistant) &&
-                                                                  x.Status == GD.MainSolution.PrepareDraftActionItemAssignment.Status.InProcess).FirstOrDefault();
-      if (prepareDraft != null)
-        prepareDraft.Complete(GD.MainSolution.PrepareDraftActionItemAssignment.Result.Explored);
-      
-      // Прекратить задания на рассмотрение проекта резолюции руководителем.
-      var reviewDraft = DocumentReviewAssignments.GetAll(a => Equals(a.Task, assignment.Task) &&
-                                                         a.Status == GD.MainSolution.DocumentReviewAssignment.Status.InProcess).FirstOrDefault();
-      
-      if (reviewDraft != null)
-        reviewDraft.Abort();
     }
 
     public override void ExecuteActionItemBlockEnd(System.Collections.Generic.IEnumerable<Sungero.RecordManagement.IActionItemExecutionAssignment> createdAssignments)
@@ -107,11 +92,8 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
         ActionItemExecutionAssignments.As(assignment).HideAssignmentGD = true;
         assignment.IsRead = true;
       }
-      base.ExecuteActionItemBlockStartAssignment(assignment);
       
-      // Снять признак корректировки если нет помощника.
-      _obj.WasCorrectionsGD = false;
-      _obj.Save();
+      base.ExecuteActionItemBlockStartAssignment(assignment);
     }
   }
 }

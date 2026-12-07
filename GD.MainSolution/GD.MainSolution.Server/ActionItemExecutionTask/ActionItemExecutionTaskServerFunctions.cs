@@ -162,7 +162,6 @@ namespace GD.MainSolution.Server
       if (GD.MainSolution.ActionItemExecutionAssignments.Is(assignment))
       {
         _obj.DraftActionItemGD = null;
-        _obj.WasCorrectionsGD = true;
         _obj.Save();
         
         // Найти задачи на подготовку проекта резолюции и удалить из областей вложений проект резолюции.
@@ -208,13 +207,10 @@ namespace GD.MainSolution.Server
     /// <summary>
     /// Отправить проект резолюции на исполнение.
     /// </summary>
-    /// <param name="parentAssignment">Задание на рассмотрение.</param>
+    /// <param name="draftResolution">Проект резолюции.</param>
     [Remote, Public]
-    public static void StartActionItemsFromDraft(Sungero.RecordManagement.IActionItemExecutionTask draftResolution, Sungero.Workflow.IAssignment parentAssignment)
+    public static void StartActionItemsFromDraft(Sungero.RecordManagement.IActionItemExecutionTask draftResolution)
     {
-      if (draftResolution == null && PrepareDraftActionItemAssignments.Is(parentAssignment))
-        draftResolution = PrepareDraftActionItemAssignments.As(parentAssignment).DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault();
-      
       if (draftResolution == null || draftResolution.Status != Sungero.Workflow.Task.Status.Draft)
         return;
       

@@ -231,7 +231,10 @@
     }
   ],
   "PublicStructures": [],
-  "ResourcesKeys": [],
+  "ResourcesKeys": [
+    "ActionItemLocked",
+    "DoneActionItem"
+  ],
   "RibbonCardMetadata": {
     "NameGuid": "bd1c4bfc-04c4-4261-a35f-08806051319b",
     "Name": "RibbonCard",

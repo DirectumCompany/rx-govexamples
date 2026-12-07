@@ -705,11 +705,6 @@
           "Name": "draftResolution",
           "ParameterType": "global::Sungero.RecordManagement.IActionItemExecutionTask",
           "ParameterTypeFullName": "Sungero.RecordManagement.IActionItemExecutionTask, Sungero.Domain.Interfaces"
-        },
-        {
-          "Name": "parentAssignment",
-          "ParameterType": "global::Sungero.Workflow.IAssignment",
-          "ParameterTypeFullName": "Sungero.Workflow.IAssignment, Sungero.Workflow.Interfaces"
         }
       ],
       "Placement": "Shared",

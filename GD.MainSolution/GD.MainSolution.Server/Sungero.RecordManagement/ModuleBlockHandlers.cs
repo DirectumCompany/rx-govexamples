@@ -63,7 +63,7 @@ namespace GD.MainSolution.Module.RecordManagement.Server.RecordManagementBlocks
           
           if (assignment.Result == DocumentReviewAssignment.Result.DraftResApprove)
           {
-            GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.StartActionItemsFromDraft(prepareActionItemTask.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault(), executionAssignment);
+            GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.StartActionItemsFromDraft(prepareActionItemTask.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault());
             executionAssignment.HideAssignmentGD = false;
           }
         }

@@ -97,7 +97,7 @@ namespace GD.MainEDMS.Client
       var lockInfo = Locks.GetLockInfo(draftActionItem);
       if (draftActionItem != null && lockInfo.IsLocked)
       {
-        e.AddError(GD.MainSolution.PrepareDraftActionItemAssignments.Resources.ActionItemLockedFormat(lockInfo.OwnerName),
+        e.AddError(GD.MainEDMS.PrepareDraftActionItemAssignments.Resources.ActionItemLockedFormat(lockInfo.OwnerName),
                    _obj.Info.Actions.OpenActionItem);
         e.Cancel();
       }
@@ -140,7 +140,7 @@ namespace GD.MainEDMS.Client
 
     public virtual void Explored(Sungero.Workflow.Client.ExecuteResultActionArgs e)
     {
-      if (!Sungero.Docflow.PublicFunctions.Module.ShowConfirmationDialog(GD.MainSolution.PrepareDraftActionItemAssignments.Resources.DoneActionItem, null, null,
+      if (!Sungero.Docflow.PublicFunctions.Module.ShowConfirmationDialog(GD.MainEDMS.PrepareDraftActionItemAssignments.Resources.DoneActionItem, null, null,
                                                                          Constants.PrepareDraftActionItemTask.ActionItemExecutionAssignmentConfirmDialogID))
       {
         e.Cancel();
