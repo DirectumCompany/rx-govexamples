@@ -105,6 +105,7 @@
     {
       "NameGuid": "95143723-f729-46c3-a0db-f4848bd1899f",
       "Name": "AddendumGroup",
+      "CanDeleteTaskFamilyAttachments": true,
       "Constraints": [],
       "IsAncestorMetadata": true,
       "IsAssociatedEntityGroup": true,

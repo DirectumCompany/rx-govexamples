@@ -104,7 +104,7 @@ namespace GD.MainEDMS.Client
       
       if (CitizenRequests.Requests.Is(_obj.MainDocumentGroup.OfficialDocuments.FirstOrDefault()))
       {
-        var task = MainSolution.ActionItemExecutionTasks.As(_obj.Task);
+        var task = PrepareDraftActionItemTasks.As(_obj.Task).ParentActionItemTask;
         var actionItemTasks = _obj.DraftActionItemGroup.ActionItemExecutionTasks;
         var resolution = actionItemTasks.Any() ? MainSolution.ActionItemExecutionTasks.As(actionItemTasks.FirstOrDefault()) :
           MainSolution.Module.CitizenRequests.PublicFunctions.Module.Remote.GetActualActionItemExecutionTask(task);
@@ -207,7 +207,7 @@ namespace GD.MainEDMS.Client
       if (CitizenRequests.Requests.Is(_obj.MainDocumentGroup.OfficialDocuments.FirstOrDefault()))
       {
         // Выполнить проверки для перенаправления.
-        var task = MainSolution.ActionItemExecutionTasks.As(_obj.Task);
+        var task = PrepareDraftActionItemTasks.As(_obj.Task).ParentActionItemTask;
         var actionItemTasks = _obj.DraftActionItemGroup.ActionItemExecutionTasks;
         var resolution = actionItemTasks.Any() ? MainSolution.ActionItemExecutionTasks.As(actionItemTasks.FirstOrDefault()) :
           GD.MainSolution.Module.CitizenRequests.PublicFunctions.Module.Remote.GetActualActionItemExecutionTask(task);

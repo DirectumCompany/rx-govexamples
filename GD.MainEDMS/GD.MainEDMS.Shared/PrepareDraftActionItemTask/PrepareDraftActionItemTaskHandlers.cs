@@ -7,8 +7,6 @@ using GD.MainEDMS.PrepareDraftActionItemTask;
 
 namespace GD.MainEDMS
 {
-  partial class PrepareDraftActionItemTaskSharedHandlers
-  {
 
-  }
+
 }

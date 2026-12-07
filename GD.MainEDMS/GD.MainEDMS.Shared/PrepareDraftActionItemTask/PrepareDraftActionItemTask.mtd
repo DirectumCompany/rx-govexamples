@@ -19,6 +19,7 @@
     {
       "NameGuid": "95143723-f729-46c3-a0db-f4848bd1899f",
       "Name": "AddendumGroup",
+      "CanDeleteTaskFamilyAttachments": true,
       "Constraints": [
         {
           "NameGuid": "13e0e571-5c5d-44df-af8f-4025cb49dbe5",
@@ -127,6 +128,9 @@
     }
   ],
   "FormViewUuid": "1a051e31-4cac-4622-aeb5-416dff4d63a2",
+  "HandledEvents": [
+    "BeforeStartServer"
+  ],
   "HideFromCreationArea": true,
   "HideFromNavigationEditorCreationArea": true,
   "IconResourcesKeys": [],

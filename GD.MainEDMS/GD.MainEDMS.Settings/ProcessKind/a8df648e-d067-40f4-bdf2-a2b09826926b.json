@@ -554,7 +554,7 @@
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                          "Description": "Задача → Вышестоящее поручение → Помощник готовит проект поручения",
+                          "Description": "Задача → Вышестоящее поручение → Помощник, который готовит проект поручения",
                           "Tokens": {
                             "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                             "$values": [
@@ -960,7 +960,7 @@
                   "AttachmentsRights": "AllPerformersAllAttachments",
                   "AttachmentsRightsType": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
                   "AttachmentsRightsTypeString": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "IsNotGreaterInitiatorRights": true,
+                  "IsNotGreaterInitiatorRights": false,
                   "IsDowngradeRights": false
                 },
                 {
@@ -969,7 +969,7 @@
                   "AttachmentsRights": "AllPerformersAllAttachments",
                   "AttachmentsRightsType": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
                   "AttachmentsRightsTypeString": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "IsNotGreaterInitiatorRights": true,
+                  "IsNotGreaterInitiatorRights": false,
                   "IsDowngradeRights": false
                 },
                 {
@@ -978,7 +978,7 @@
                   "AttachmentsRights": "AllPerformersAllAttachments",
                   "AttachmentsRightsType": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
                   "AttachmentsRightsTypeString": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "IsNotGreaterInitiatorRights": true,
+                  "IsNotGreaterInitiatorRights": false,
                   "IsDowngradeRights": false
                 },
                 {
@@ -987,7 +987,7 @@
                   "AttachmentsRights": "AllPerformersAllAttachments",
                   "AttachmentsRightsType": "179af257-a60f-44b8-97b5-1d5bbd06716b",
                   "AttachmentsRightsTypeString": "179af257-a60f-44b8-97b5-1d5bbd06716b",
-                  "IsNotGreaterInitiatorRights": true,
+                  "IsNotGreaterInitiatorRights": false,
                   "IsDowngradeRights": false
                 },
                 {
@@ -996,7 +996,7 @@
                   "AttachmentsRights": "AllPerformersAllAttachments",
                   "AttachmentsRightsType": "179af257-a60f-44b8-97b5-1d5bbd06716b",
                   "AttachmentsRightsTypeString": "179af257-a60f-44b8-97b5-1d5bbd06716b",
-                  "IsNotGreaterInitiatorRights": true,
+                  "IsNotGreaterInitiatorRights": false,
                   "IsDowngradeRights": false
                 }
               ]
@@ -1059,7 +1059,7 @@
                   "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
                   "GroupId": "29de4f09-7d9c-4215-b6e3-cad216a25264",
                   "PreviousGroupId": "5577cec9-7abc-4023-844c-9d4a833701e6",
-                  "IsHidden": false,
+                  "IsHidden": true,
                   "IsEnabled": true,
                   "IsAttachmentsRemoveEnabled": false,
                   "IsParentTaskGroup": true,
@@ -1076,7 +1076,7 @@
                   "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
                   "GroupId": "bacb1deb-4441-4e75-85e0-0c9e898b04eb",
                   "PreviousGroupId": "29de4f09-7d9c-4215-b6e3-cad216a25264",
-                  "IsHidden": false,
+                  "IsHidden": true,
                   "IsEnabled": true,
                   "IsAttachmentsRemoveEnabled": false,
                   "IsParentTaskGroup": true,
