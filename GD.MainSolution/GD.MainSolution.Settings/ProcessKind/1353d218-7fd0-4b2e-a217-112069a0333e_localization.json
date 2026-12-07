@@ -36,15 +36,7 @@
     "en-US": "{0}",
     "ru-RU": "{0}"
   },
-  "Subject_SE_55": {
-    "en-US": "{0}",
-    "ru-RU": "{0}"
-  },
   "Subject_SE_6": {
-    "en-US": "{0}",
-    "ru-RU": "{0}"
-  },
-  "Subject_SE_60": {
     "en-US": "{0}",
     "ru-RU": "{0}"
   },
@@ -75,12 +67,6 @@
   "ThreadSubject_SE_6": {
     "en-US": "Accept work by supervisor",
     "ru-RU": "Приемка работ контролером"
-  },
-  "Title_SE_55": {
-    "ru-RU": "Подготовка подчиненного поручения"
-  },
-  "Title_SE_60": {
-    "ru-RU": "Рассмотрение исполнителем-адресатом"
   },
   "Title_SE_66": {
     "en-US": "Condition",

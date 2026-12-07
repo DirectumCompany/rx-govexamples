@@ -1397,7 +1397,78 @@
             },
             "Operations": {
               "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Operations.OperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
+              "$values": [
+                {
+                  "$type": "Sungero.Workflow.Operations.AfterCompleteBlockChangeEntityOperation, Sungero.Workflow.Blocks",
+                  "ExecutionResult": "DraftResApprove",
+                  "OperationType": "Set",
+                  "DestinationProperty": {
+                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Вышестоящее поручение → Проект резолюции",
+                    "Tokens": {
+                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                      "$values": [
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
+                          "Id": "6612c40d-21b4-4141-9365-53bad0270059"
+                        },
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.MetadataPropertyToken, Sungero.NoCode.Expression",
+                          "Id": "40263689-95eb-45f8-b1b2-78fc4c69ffbf",
+                          "ParentTypeId": "6612c40d-21b4-4141-9365-53bad0270059"
+                        },
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.MetadataPropertyToken, Sungero.NoCode.Expression",
+                          "Id": "fe5465e9-2f3c-4026-8ce7-d26dffa70c81",
+                          "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789"
+                        }
+                      ]
+                    },
+                    "Version": 3
+                  },
+                  "Value": {
+                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Проект поручения → Поручения → Первый элемент",
+                    "Tokens": {
+                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                      "$values": [
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
+                          "Id": "6612c40d-21b4-4141-9365-53bad0270059"
+                        },
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.AttachmentGroupToken, Sungero.NoCode.Expression",
+                          "Id": "29de4f09-7d9c-4215-b6e3-cad216a25264",
+                          "ParentTypeId": "6612c40d-21b4-4141-9365-53bad0270059"
+                        },
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.ConstraintToken, Sungero.NoCode.Expression",
+                          "ParentTypeId": "6612c40d-21b4-4141-9365-53bad0270059",
+                          "AttachmentGroupId": "29de4f09-7d9c-4215-b6e3-cad216a25264",
+                          "ConstraintId": "c742870b-9322-4083-9899-74aa167718e3"
+                        },
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
+                          "Name": "FirstOrDefault",
+                          "ParentTypeId": "d8bb255b-db7e-41f3-b1e0-12f9f0348041",
+                          "Parameters": {
+                            "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                            "$values": [
+                              {
+                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
+                                "Name": "entities",
+                                "Type": "System.Collections.Generic.ICollection`1[[Sungero.RecordManagement.IActionItemExecutionTask, Sungero.Domain.Interfaces]], System.Private.CoreLib"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "Version": 3
+                  },
+                  "Uuid": "7fa83714-c083-ee48-8708-04d8d8b937ca"
+                }
+              ]
             },
             "TimeoutErrorsCount": 0
           },
