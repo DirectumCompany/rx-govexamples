@@ -111,38 +111,6 @@
         "IsGenerated"
       ],
       "ProcessStagesDisplayMode": "Show"
-    },
-    {
-      "$type": "Sungero.Metadata.AssignmentBlockMetadata, Sungero.Workflow.Shared",
-      "NameGuid": "28e7cdc6-a9a9-423b-84ff-f27d006ac548",
-      "Name": "PrepareDraftActionItemAssignmentGD",
-      "EntityType": "ab2c30c0-072f-4595-ac10-312f59223cda",
-      "HandledEvents": [
-        "PrepareDraftActionItemAssignmentGDStart",
-        "PrepareDraftActionItemAssignmentGDStartAssignment",
-        "PrepareDraftActionItemAssignmentGDCompleteAssignment",
-        "PrepareDraftActionItemAssignmentGDEnd"
-      ],
-      "ProcessStagesDisplayMode": "Show"
-    },
-    {
-      "$type": "Sungero.Metadata.ScriptBlockMetadata, Sungero.Workflow.Shared",
-      "NameGuid": "8b0f5a4f-55d8-4b84-8161-7365d6c0149e",
-      "Name": "DeleteDraftResolutionsBlockGD",
-      "HandledEvents": [
-        "DeleteDraftResolutionsBlockGDExecute"
-      ],
-      "ProcessStagesDisplayMode": "Hide",
-      "Properties": [
-        {
-          "$type": "Sungero.Metadata.NavigationBlockPropertyMetadata, Sungero.Metadata",
-          "NameGuid": "a5230eec-28a1-4f55-a586-1eaeaf67d697",
-          "Name": "ActualFromAddresseesGD",
-          "EntityGuid": "b7905516-2be5-4931-961c-cb38d5677565",
-          "IsCollection": true,
-          "PreviousPropertyGuid": "5dc92a72-3a65-4872-bc04-0aa7ec353b05"
-        }
-      ]
     }
   ],
   "CanBeNavigationPropertyType": true,
@@ -591,17 +559,6 @@
       "IsVisibility": false,
       "ListDataBinderTypeName": "Sungero.Presentation.CommonDataBinders.DropDownEditorToNavigationBinder",
       "PreviousPropertyGuid": "15466ee9-48e9-414f-b6e4-7d70c225c582"
-    },
-    {
-      "$type": "Sungero.Metadata.BooleanPropertyMetadata, Sungero.Metadata",
-      "NameGuid": "ef6c6222-ca60-48bf-853b-82a35e5f3607",
-      "Name": "WasCorrectionsGD",
-      "CanBeSearch": false,
-      "Code": "WasCorrections",
-      "IsShowedInList": false,
-      "IsVisibility": false,
-      "ListDataBinderTypeName": "Sungero.Presentation.CommonDataBinders.BooleanEditorToBooleanBinder",
-      "PreviousPropertyGuid": "fe5465e9-2f3c-4026-8ce7-d26dffa70c81"
     }
   ],
   "PublicFunctions": [

@@ -26,24 +26,6 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
     }
   }
 
-  partial class DeleteDraftResolutionsBlockGDHandlers
-  {
-
-    public virtual void DeleteDraftResolutionsBlockGDExecute()
-    {
-      Logger.DebugFormat("ActionItemExecutionTask({0}) DeleteDraftResolutionsBlockExecute", _obj.Id);
-      var draftActionItem = _obj.DraftActionItemGD;
-      var actionItems = new List<MainSolution.IActionItemExecutionTask>();
-      if (draftActionItem != null && draftActionItem.Status == Sungero.RecordManagement.ActionItemExecutionTask.Status.Draft &&
-          !_block.ActualFromAddresseesGD.Contains(draftActionItem.AssignedBy))
-      {
-        actionItems.Add(MainSolution.ActionItemExecutionTasks.As(draftActionItem));
-        _obj.DraftActionItemGD = null;
-        MainSolution.Module.RecordManagement.PublicFunctions.Module.DeleteActionItemExecutionTasks(actionItems);
-      }
-    }
-  }
-
   partial class ExecuteActionItemBlockHandlers
   {
 
@@ -128,98 +110,6 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
       base.ExecuteActionItemBlockStartAssignment(assignment);
       
       // Снять признак корректировки если нет помощника.
-      _obj.WasCorrectionsGD = false;
-      _obj.Save();
-    }
-  }
-
-  partial class PrepareDraftActionItemAssignmentGDHandlers
-  {
-
-    public virtual void PrepareDraftActionItemAssignmentGDEnd(System.Collections.Generic.IEnumerable<GD.MainSolution.IPrepareDraftActionItemAssignment> createdAssignments)
-    {
-      var assignment = createdAssignments.OrderByDescending(a => a.Created).FirstOrDefault();
-      if (assignment != null && assignment.Result == MainSolution.PrepareDraftActionItemAssignment.Result.SendForExecute)
-      {
-        var actionItem = assignment.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault() ?? _obj.DraftActionItemGD;
-        MainSolution.Functions.ActionItemExecutionTask.TransferEndBlockActionForExecution(_obj, MainSolution.ActionItemExecutionTasks.As(actionItem));
-      }
-    }
-
-    public virtual void PrepareDraftActionItemAssignmentGDCompleteAssignment(GD.MainSolution.IPrepareDraftActionItemAssignment assignment)
-    {
-      _obj.DraftActionItemGD = assignment.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault();
-      
-      var executionAssignment =  ActionItemExecutionAssignments.GetAll().FirstOrDefault(j => Equals(j.Task, _obj) &&
-                                                                                        j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
-                                                                                        Equals(j.Performer, _obj.Assignee));
-      
-      if (_obj.WasCorrectionsGD != true && executionAssignment != null && assignment.Result == MainSolution.PrepareDraftActionItemAssignment.Result.Explored)
-        executionAssignment.Complete(Sungero.RecordManagement.ActionItemExecutionAssignment.Result.Done);
-      else if (executionAssignment != null && assignment.Result != MainSolution.PrepareDraftActionItemAssignment.Result.SendForReview)
-        executionAssignment.HideAssignmentGD = false;
-      
-      if (assignment.Result == MainSolution.PrepareDraftActionItemAssignment.Result.SendForExecute)
-        GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.StartActionItemsFromDraft(ActionItemExecutionTasks.As(assignment.Task).DraftActionItemGD, assignment);
-      
-      // Рекурсивно прекратить подзадачи.
-      if (assignment.NeedAbortChildActionItems ?? false)
-        GD.MainSolution.Module.RecordManagement.PublicFunctions.Module.AbortSubtasksAndSendNoticesGD(_obj, assignment.Performer, ActionItemExecutionTasks.Resources.AutoAbortingReason);
-    }
-
-    public virtual void PrepareDraftActionItemAssignmentGDStartAssignment(GD.MainSolution.IPrepareDraftActionItemAssignment assignment)
-    {
-      var executionAssignment =  ActionItemExecutionAssignments.GetAll().FirstOrDefault(j => Equals(j.Task, _obj) &&
-                                                                                        j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
-                                                                                        Equals(j.Performer, _obj.Assignee));
-      if (executionAssignment != null)
-        executionAssignment.HideAssignmentGD = true;
-      
-      if (_obj.DraftActionItemGD != null)
-      {
-        assignment.DraftActionItemGroup.ActionItemExecutionTasks.Clear();
-        assignment.DraftActionItemGroup.ActionItemExecutionTasks.Add(_obj.DraftActionItemGD);
-      }
-      
-      var document = _obj.DocumentsGroup.OfficialDocuments.FirstOrDefault();
-      var performer = assignment.Performer;
-      
-      if (document != null)
-      {
-        Sungero.Docflow.PublicFunctions.OfficialDocument.GrantAccessRightsToActionItemAttachment(document, Sungero.Company.Employees.As(performer));
-        Sungero.Docflow.PublicFunctions.Module.SynchronizeAddendaAndAttachmentsGroup(_obj.AddendaGroup, document);
-      }
-      
-      // Выдать права на основную задачу на рассмотрение.
-      if (Sungero.RecordManagement.DocumentReviewTasks.Is(_obj.MainTask) && !_obj.MainTask.AccessRights.CanUpdate(performer))
-      {
-        _obj.MainTask.AccessRights.Grant(performer, DefaultAccessRightsTypes.Change);
-        
-        if (!_obj.MainTask.AccessRights.CanUpdate(performer))
-          _obj.MainTask.AccessRights.Grant(performer, DefaultAccessRightsTypes.Change);
-        
-        _obj.MainTask.AccessRights.Save();
-      }
-      else
-      {
-        Sungero.Workflow.ITask currentTask = _obj;
-        
-        while (currentTask.ParentTask != null || currentTask.ParentAssignment != null)
-        {
-          currentTask = currentTask.ParentTask ?? currentTask.ParentAssignment.Task;
-          
-          if (Sungero.RecordManagement.DocumentReviewTasks.Is(currentTask) && !currentTask.AccessRights.CanUpdate(performer))
-          {
-            currentTask.AccessRights.Grant(performer, DefaultAccessRightsTypes.Change);
-            currentTask.AccessRights.Save();
-          }
-        }
-      }
-    }
-    
-    public virtual void PrepareDraftActionItemAssignmentGDStart()
-    {
-      // Снять признак корректировки если есть помощник.
       _obj.WasCorrectionsGD = false;
       _obj.Save();
     }
