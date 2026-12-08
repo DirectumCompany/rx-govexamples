@@ -101,7 +101,6 @@
       "EntityType": "d238ef51-607e-46a5-b86a-ede4482f7f19",
       "HandledEvents": [
         "ExecuteActionItemBlockStartAssignment",
-        "ExecuteActionItemBlockEnd",
         "ExecuteActionItemBlockCompleteAssignment"
       ],
       "IsAncestorMetadata": true,

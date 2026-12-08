@@ -19,7 +19,7 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
       // Если контроллер отправил на доработку, а проект поручения уже не в состоянии "Черновик", то очищаем свойство с проектом поручения.
       var assignment = createdAssignments.OrderByDescending(a => a.Created).FirstOrDefault();
       if (assignment != null && assignment.Result == Sungero.RecordManagement.ActionItemSupervisorAssignment.Result.ForRework &&
-         _obj.DraftActionItemGD != null && _obj.DraftActionItemGD.Status !=  Sungero.RecordManagement.ActionItemExecutionTask.Status.Draft)
+          _obj.DraftActionItemGD != null && _obj.DraftActionItemGD.Status !=  Sungero.RecordManagement.ActionItemExecutionTask.Status.Draft)
       {
         _obj.DraftActionItemGD = null;
       }
@@ -72,17 +72,17 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
             document.Save();
           }
         }
+        
+        var prepareDraftActionItemTasks = GD.MainEDMS.PrepareDraftActionItemTasks.GetAll(x => Equals(_obj, x.ParentActionItemTask) &&
+                                                                                         x.Status == Sungero.Workflow.Task.Status.InProcess);
+        foreach (var prepareDraftActionItemTask in prepareDraftActionItemTasks)
+          prepareDraftActionItemTask.Abort();
       }
       else
       {
         Logger.DebugFormat("ExecuteActionItemBlockCompleteAssignment without secretaries as task id {0}", _obj.Id.ToString());
         base.ExecuteActionItemBlockCompleteAssignment(assignment);
       }
-    }
-
-    public override void ExecuteActionItemBlockEnd(System.Collections.Generic.IEnumerable<Sungero.RecordManagement.IActionItemExecutionAssignment> createdAssignments)
-    {
-      base.ExecuteActionItemBlockEnd(createdAssignments);
     }
 
     public override void ExecuteActionItemBlockStartAssignment(Sungero.RecordManagement.IActionItemExecutionAssignment assignment)
