@@ -20,6 +20,9 @@ namespace GD.MainEDMS.Server.PrepareDraftActionItemTaskBlocks
           !_block.ActualFromAddresseesGD.Contains(draftActionItem.AssignedBy))
       {
         actionItems.Add(MainSolution.ActionItemExecutionTasks.As(draftActionItem));
+        var parentActionItem = _obj.ParentActionItemTask;
+        parentActionItem.DraftActionItemGD = null;
+        parentActionItem.Save();
         MainSolution.Module.RecordManagement.PublicFunctions.Module.DeleteActionItemExecutionTasks(actionItems);
       }
     }

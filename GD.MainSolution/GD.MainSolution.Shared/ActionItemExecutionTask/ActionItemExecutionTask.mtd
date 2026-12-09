@@ -81,6 +81,19 @@
   ],
   "Blocks": [
     {
+      "$type": "Sungero.Metadata.ScriptBlockMetadata, Sungero.Workflow.Shared",
+      "NameGuid": "e310ad3b-9e37-45a1-a663-9037bb0269d3",
+      "Name": "PrepareDraftActionItemBlock",
+      "HandledEvents": [
+        "PrepareDraftActionItemBlockExecute"
+      ],
+      "IsAncestorMetadata": true,
+      "Overridden": [
+        "HandledEvents"
+      ],
+      "ProcessStagesDisplayMode": "Hide"
+    },
+    {
       "$type": "Sungero.Metadata.AssignmentBlockMetadata, Sungero.Workflow.Shared",
       "NameGuid": "78f5cfbb-ac33-4781-ad76-92398ce0521d",
       "Name": "AcceptWorkBySupervisorBlock",

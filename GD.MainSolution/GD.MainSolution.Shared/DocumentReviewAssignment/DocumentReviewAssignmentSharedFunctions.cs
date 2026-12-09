@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Sungero.Core;
@@ -16,9 +16,9 @@ namespace GD.MainSolution.Shared
     [Public]
     public override bool HasDocumentAndCanRead()
     {
-      // Для задачи на исполнение поручения убираем данное требование т.к. документа может не быть.
-      var isActionItemExecutionTask = ActionItemExecutionTasks.Is(_obj.Task);
-      return isActionItemExecutionTask || base.HasDocumentAndCanRead();
+      // Для задачи на подготовку проекта поручения убираем данное требование т.к. документа может не быть.
+      var isPrepareDraftActionItemTask = GD.MainEDMS.PrepareDraftActionItemTasks.Is(_obj.Task);
+      return isPrepareDraftActionItemTask || base.HasDocumentAndCanRead();
     }
   }
 }

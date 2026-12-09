@@ -9,6 +9,18 @@ using GD.MainSolution.ActionItemExecutionTask;
 
 namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
 {
+  partial class PrepareDraftActionItemBlockHandlers
+  {
+
+    public override void PrepareDraftActionItemBlockExecute()
+    {
+      base.PrepareDraftActionItemBlockExecute();
+      
+      if (_obj.DraftActionItemGD == null)
+        _obj.DraftActionItemGD = Sungero.RecordManagement.PublicFunctions.Module.GetDraftActionItemForTask(_obj, _obj.Assignee, Sungero.RecordManagement.ActionItemPredictionInfo.TaskType.ActionItem);
+    }
+  }
+
   partial class AcceptWorkBySupervisorBlockHandlers
   {
 
