@@ -18,9 +18,7 @@ namespace GD.MainEDMS.Server
         () =>
         {
           var rootTask = GD.MainSolution.ActionItemExecutionTasks.As(_obj.Task.ParentTask);
-          var executionAssignment =  GD.MainSolution.ActionItemExecutionAssignments.GetAll().FirstOrDefault(j => Equals(j.Task, rootTask) &&
-                                                                                            j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
-                                                                                            Equals(j.Performer, rootTask.Assignee));
+          var executionAssignment = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.GetActiveActionItemExecutionAssignment(rootTask, rootTask.Assignee);
           if (executionAssignment != null)
           {
             var document = rootTask.DocumentsGroup.OfficialDocuments.FirstOrDefault();

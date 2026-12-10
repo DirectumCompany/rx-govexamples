@@ -67,4 +67,7 @@
   <data name="PrepareDraftOrder" xml:space="preserve">
     <value>Подготовьте проект поручения:</value>
   </data>
+  <data name="ActionItemAssignmentDoesNotExist" xml:space="preserve">
+    <value>В задаче на исполнение поручения (ID = {0}) отсутствует задание на исполнение поручения</value>
+  </data>
 </root>

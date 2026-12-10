@@ -33,9 +33,8 @@ namespace GD.MainSolution.Module.RecordManagement.Server.RecordManagementBlocks
       var prepareActionItemTask = GD.MainEDMS.PrepareDraftActionItemTasks.As(_obj);
       if (prepareActionItemTask != null)
       {
-        var executionAssignment =  ActionItemExecutionAssignments.GetAll().FirstOrDefault(j => Equals(j.Task, prepareActionItemTask.ParentActionItemTask) &&
-                                                                                          j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
-                                                                                          Equals(j.Performer, prepareActionItemTask.ParentActionItemTask.Assignee));
+        var executionAssignment = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.GetActiveActionItemExecutionAssignment(prepareActionItemTask.ParentActionItemTask,
+                                                                                                                                        prepareActionItemTask.ParentActionItemTask.Assignee);
         if (executionAssignment != null)
           executionAssignment.HideAssignmentGD = true;
 
@@ -50,9 +49,8 @@ namespace GD.MainSolution.Module.RecordManagement.Server.RecordManagementBlocks
       var prepareActionItemTask = GD.MainEDMS.PrepareDraftActionItemTasks.As(_obj);
       if (prepareActionItemTask != null)
       {
-        var executionAssignment =  ActionItemExecutionAssignments.GetAll().FirstOrDefault(j => Equals(j.Task, prepareActionItemTask.ParentActionItemTask) &&
-                                                                                          j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
-                                                                                          Equals(j.Performer, prepareActionItemTask.ParentActionItemTask.Assignee));
+        var executionAssignment = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.GetActiveActionItemExecutionAssignment(prepareActionItemTask.ParentActionItemTask,
+                                                                                                                                        prepareActionItemTask.ParentActionItemTask.Assignee);
         if (executionAssignment != null)
         {
           if (assignment.Result == DocumentReviewAssignment.Result.Informed)

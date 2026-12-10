@@ -13,7 +13,7 @@ namespace GD.MainEDMS.Server.PrepareDraftActionItemTaskBlocks
 
     public virtual void DeleteDraftResolutionsBlockExecute()
     {
-      Logger.DebugFormat("ActionItemExecutionTask({0}) DeleteDraftResolutionsBlockExecute", _obj.Id);
+      Logger.DebugFormat("PrepareDraftActionItemTask({0}) DeleteDraftResolutionsBlockExecute", _obj.Id);
       var draftActionItem = _obj.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault();
       var actionItems = new List<MainSolution.IActionItemExecutionTask>();
       if (draftActionItem != null && draftActionItem.Status == Sungero.RecordManagement.ActionItemExecutionTask.Status.Draft &&
@@ -32,32 +32,34 @@ namespace GD.MainEDMS.Server.PrepareDraftActionItemTaskBlocks
   {
     public virtual void PrepareDraftActionItemAssignmentBlockStartAssignment(GD.MainEDMS.IPrepareDraftActionItemAssignment assignment)
     {
-      var executionAssignment = GD.MainSolution.ActionItemExecutionAssignments.GetAll().FirstOrDefault(j => Equals(j.Task, _obj.ParentActionItemTask) &&
-                                                                                                       j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
-                                                                                                       Equals(j.Performer, _obj.ParentActionItemTask.Assignee));
+      var executionAssignment = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.GetActiveActionItemExecutionAssignment(_obj.ParentActionItemTask, _obj.ParentActionItemTask.Assignee);
+
       if (executionAssignment != null)
         executionAssignment.HideAssignmentGD = true;
       
       var performer = assignment.Performer;
       
       // Выдать права на основную задачу на рассмотрение.
-      if (Sungero.RecordManagement.DocumentReviewTasks.Is(_obj.MainTask) && !_obj.MainTask.AccessRights.CanUpdate(performer))
+      if (Sungero.RecordManagement.DocumentReviewTasks.Is(_obj.MainTask))
       {
-        _obj.MainTask.AccessRights.Grant(performer, DefaultAccessRightsTypes.Change);
-        _obj.MainTask.AccessRights.Save();
+        if (!_obj.MainTask.AccessRights.CanUpdate(performer))
+        {
+          _obj.MainTask.AccessRights.Grant(performer, DefaultAccessRightsTypes.Change);
+          _obj.MainTask.AccessRights.Save();
+        }
       }
       else
       {
-        Sungero.Workflow.ITask actionItemTask = _obj.ParentActionItemTask;
+        Sungero.Workflow.ITask currentTask = _obj.ParentActionItemTask;
         
-        while (actionItemTask.ParentTask != null || actionItemTask.ParentAssignment != null)
+        while (currentTask.ParentTask != null || currentTask.ParentAssignment != null)
         {
-          actionItemTask = actionItemTask.ParentTask ?? actionItemTask.ParentAssignment.Task;
+          currentTask = currentTask.ParentTask ?? currentTask.ParentAssignment.Task;
           
-          if (Sungero.RecordManagement.DocumentReviewTasks.Is(actionItemTask) && !actionItemTask.AccessRights.CanUpdate(performer))
+          if (Sungero.RecordManagement.DocumentReviewTasks.Is(currentTask) && !currentTask.AccessRights.CanUpdate(performer))
           {
-            actionItemTask.AccessRights.Grant(performer, DefaultAccessRightsTypes.Change);
-            actionItemTask.AccessRights.Save();
+            currentTask.AccessRights.Grant(performer, DefaultAccessRightsTypes.Change);
+            currentTask.AccessRights.Save();
           }
         }
       }
@@ -66,9 +68,10 @@ namespace GD.MainEDMS.Server.PrepareDraftActionItemTaskBlocks
     public virtual void PrepareDraftActionItemAssignmentBlockCompleteAssignment(GD.MainEDMS.IPrepareDraftActionItemAssignment assignment)
     {
       var draftActionItem = assignment.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault();
-      var executionAssignment =  GD.MainSolution.ActionItemExecutionAssignments.GetAll().FirstOrDefault(j => Equals(j.Task, _obj.ParentActionItemTask) &&
-                                                                                                        j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
-                                                                                                        Equals(j.Performer, _obj.ParentActionItemTask.Assignee));
+      var executionAssignment = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.GetActiveActionItemExecutionAssignment(_obj.ParentActionItemTask, _obj.ParentActionItemTask.Assignee);
+      
+      if (executionAssignment == null)
+        throw AppliedCodeException.Create(GD.MainEDMS.PrepareDraftActionItemTasks.Resources.ActionItemAssignmentDoesNotExistFormat(_obj.ParentActionItemTask));
       
       if (executionAssignment != null && assignment.Result == MainEDMS.PrepareDraftActionItemAssignment.Result.Explored)
         executionAssignment.Complete(Sungero.RecordManagement.ActionItemExecutionAssignment.Result.Done);
@@ -80,7 +83,7 @@ namespace GD.MainEDMS.Server.PrepareDraftActionItemTaskBlocks
       
       // Рекурсивно прекратить подзадачи.
       if (assignment.NeedAbortChildActionItems ?? false)
-        GD.MainSolution.Module.RecordManagement.PublicFunctions.Module.AbortSubtasksAndSendNoticesGD(GD.MainSolution.ActionItemExecutionTasks.As(_obj.ParentActionItemTask), assignment.Performer, GD.MainSolution.ActionItemExecutionTasks.Resources.AutoAbortingReason);
+        GD.MainSolution.Module.RecordManagement.PublicFunctions.Module.AbortSubtasksAndSendNoticesGD(_obj.ParentActionItemTask, assignment.Performer, GD.MainSolution.ActionItemExecutionTasks.Resources.AutoAbortingReason);
     }
 
     public virtual void PrepareDraftActionItemAssignmentBlockEnd(System.Collections.Generic.IEnumerable<GD.MainEDMS.IPrepareDraftActionItemAssignment> createdAssignments)

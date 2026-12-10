@@ -180,7 +180,8 @@
   "ResourcesKeys": [
     "PrepareDraftActionItemAssignmentDefaultSubject",
     "FinalizeDraftOrderActionItem",
-    "PrepareDraftOrder"
+    "PrepareDraftOrder",
+    "ActionItemAssignmentDoesNotExist"
   ],
   "RibbonCardMetadata": {
     "NameGuid": "89b02c57-69f3-49e0-9272-512e30eab098",

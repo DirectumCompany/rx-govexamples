@@ -227,5 +227,18 @@ namespace GD.MainSolution.Server
       foreach (var task in prepareDraftActionItemTasks)
         task.Abort();
     }
+    
+    /// <summary>
+    /// Получить задание на исполнение поручения, находящееся в работе.
+    /// </summary>
+    /// <param name="performer">Исполнитель поручения.</param>
+    /// <returns>Задание на исполнение поручения.</returns>
+    [Public, Remote(IsPure = true)]
+    public virtual IActionItemExecutionAssignment GetActiveActionItemExecutionAssignment(IUser performer)
+    {
+      return GD.MainSolution.ActionItemExecutionAssignments.GetAll().FirstOrDefault(j => Equals(j.Task, _obj) &&
+                                                                                    j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
+                                                                                    Equals(j.Performer, performer));
+    }
   }
 }

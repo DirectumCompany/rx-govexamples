@@ -146,9 +146,9 @@ namespace GD.MainEDMS.Client
         e.Cancel();
       }
       
-      var executionAssignment = GD.MainSolution.ActionItemExecutionAssignments.GetAll().FirstOrDefault(j => Equals(j.Task, _obj.Task.ParentTask) &&
-                                                                                                       j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
-                                                                                                       Equals(j.Performer, Sungero.RecordManagement.ActionItemExecutionTasks.As(_obj.Task.ParentTask).Assignee));
+      var actionItemTask = MainEDMS.PrepareDraftActionItemTasks.As(_obj.Task).ParentActionItemTask;
+      var executionAssignment = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.GetActiveActionItemExecutionAssignment(actionItemTask, actionItemTask.Assignee);
+      
       if (executionAssignment != null)
       {
         var subActionItemExecutions = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.Remote.GetSubActionItemExecutions(executionAssignment);

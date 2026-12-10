@@ -67,4 +67,7 @@
   <data name="PrepareDraftOrder" xml:space="preserve">
     <value>Prepare a draft order:</value>
   </data>
+  <data name="ActionItemAssignmentDoesNotExist" xml:space="preserve">
+    <value>Action item assignment does not exist in action item task (ID = {0})</value>
+  </data>
 </root>

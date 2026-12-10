@@ -671,6 +671,25 @@
       "ReturnTypeFullName": "System.String"
     },
     {
+      "Name": "GetActiveActionItemExecutionAssignment",
+      "IsRemote": true,
+      "Parameters": [
+        {
+          "Name": "actionItemExecutionTask",
+          "ParameterType": "global::GD.MainSolution.IActionItemExecutionTask",
+          "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "performer",
+          "ParameterType": "global::Sungero.CoreEntities.IUser",
+          "ParameterTypeFullName": "Sungero.CoreEntities.IUser, Sungero.Domain.Shared"
+        }
+      ],
+      "Placement": "Shared",
+      "ReturnType": "global::GD.MainSolution.IActionItemExecutionAssignment",
+      "ReturnTypeFullName": "GD.MainSolution.IActionItemExecutionAssignment, Sungero.Domain.Interfaces"
+    },
+    {
       "Name": "GetSubActionItemExecutions",
       "IsRemote": true,
       "Parameters": [
