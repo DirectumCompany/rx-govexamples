@@ -454,17 +454,6 @@
           "RowNumber": 9,
           "RowSpan": 1,
           "Settings": []
-        },
-        {
-          "$type": "Sungero.Metadata.ControlMetadata, Sungero.Metadata",
-          "NameGuid": "c1a60cc8-27c8-4277-870b-59b5ae30a806",
-          "Name": "AssignmentClassificationGDGD",
-          "ColumnNumber": 0,
-          "ColumnSpan": 1,
-          "ParentGuid": "ae98972b-4d86-49b4-b20b-0e940962659b",
-          "RowNumber": 6,
-          "RowSpan": 1,
-          "Settings": []
         }
       ],
       "IsAncestorMetadata": true,
@@ -694,20 +683,6 @@
       "Placement": "Shared",
       "ReturnType": "global::System.Collections.Generic.List<global::GD.MainSolution.IActionItemExecutionTask>",
       "ReturnTypeFullName": "System.Collections.Generic.List`1[[GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces]]"
-    },
-    {
-      "Name": "SetCompletedByInParentAssignment",
-      "IsRemote": true,
-      "Parameters": [
-        {
-          "Name": "actionItemExecutionTask",
-          "ParameterType": "global::GD.MainSolution.IActionItemExecutionTask",
-          "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
-        }
-      ],
-      "Placement": "Shared",
-      "ReturnType": "void",
-      "ReturnTypeFullName": "System.Void"
     },
     {
       "Name": "StartActionItemsFromDraft",

@@ -129,7 +129,8 @@
   ],
   "FormViewUuid": "1a051e31-4cac-4622-aeb5-416dff4d63a2",
   "HandledEvents": [
-    "BeforeStartServer"
+    "BeforeStartServer",
+    "CreatedServer"
   ],
   "HideFromCreationArea": true,
   "HideFromNavigationEditorCreationArea": true,

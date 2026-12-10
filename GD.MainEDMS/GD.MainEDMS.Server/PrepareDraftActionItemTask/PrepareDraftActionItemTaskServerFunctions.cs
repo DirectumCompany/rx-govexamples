@@ -17,7 +17,7 @@ namespace GD.MainEDMS.Server
     [ExpressionElement("PrepareDraftActionItemAssignmentDefaultSubject", "")]
     public static string GetPrepareDraftActionItemAssignmentDefaultSubject(IPrepareDraftActionItemTask task)
     {
-      var subject = task.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault() != null ?
+      var subject = task.DraftActionItemGroup.ActionItemExecutionTasks.Any() ?
         PrepareDraftActionItemTasks.Resources.FinalizeDraftOrderActionItem :
         PrepareDraftActionItemTasks.Resources.PrepareDraftOrder;
       return GD.MainSolution.PublicFunctions.ActionItemExecutionTask.GetActionItemExecutionSubjectGD(task.ParentActionItemTask, subject);
@@ -34,7 +34,8 @@ namespace GD.MainEDMS.Server
       
       _obj.MainDocumentGroup.All.Clear();
       var mainDocument = parentActionItem.DocumentsGroup.OfficialDocuments.FirstOrDefault();
-      _obj.MainDocumentGroup.OfficialDocuments.Add(mainDocument);
+      if (mainDocument != null)
+        _obj.MainDocumentGroup.OfficialDocuments.Add(mainDocument);
       
       _obj.AddendumGroup.All.Clear();
       foreach (var addendum in parentActionItem.AddendaGroup.OfficialDocuments)

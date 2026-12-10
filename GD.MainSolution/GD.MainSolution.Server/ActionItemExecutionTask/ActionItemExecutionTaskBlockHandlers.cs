@@ -85,10 +85,13 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
           }
         }
         
-        var prepareDraftActionItemTasks = GD.MainEDMS.PrepareDraftActionItemTasks.GetAll(x => Equals(_obj, x.ParentActionItemTask) &&
-                                                                                         x.Status == Sungero.Workflow.Task.Status.InProcess);
-        foreach (var prepareDraftActionItemTask in prepareDraftActionItemTasks)
-          prepareDraftActionItemTask.Abort();
+        if (assignment.Result == MainSolution.ActionItemExecutionAssignment.Result.Done)
+        {
+          var prepareDraftActionItemTasks = GD.MainEDMS.PrepareDraftActionItemTasks.GetAll(x => Equals(_obj, x.ParentActionItemTask) &&
+                                                                                           x.Status == Sungero.Workflow.Task.Status.InProcess);
+          foreach (var prepareDraftActionItemTask in prepareDraftActionItemTasks)
+            prepareDraftActionItemTask.Abort();
+        }
       }
       else
       {
