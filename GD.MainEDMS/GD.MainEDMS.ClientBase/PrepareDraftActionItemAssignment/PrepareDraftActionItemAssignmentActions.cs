@@ -11,7 +11,7 @@ namespace GD.MainEDMS.Client
   {
     public virtual void CreateCoverLettersForTransfer(Sungero.Domain.Client.ExecuteActionArgs e)
     {
-      var resolution = MainSolution.ActionItemExecutionTasks.As(_obj.Task.ParentTask);
+      var resolution = GD.MainEDMS.PrepareDraftActionItemTasks.As(_obj.Task).ParentActionItemTask;
       if (resolution != null)
       {
         var coverLetterAndTransferNotificationTemplates = MainSolution.Module.CitizenRequests.PublicFunctions.Module.GetCoverLetterAndTransferNotificationTemplatesByActionItem(resolution);
@@ -61,7 +61,7 @@ namespace GD.MainEDMS.Client
 
     public virtual bool CanAddActionItem(Sungero.Domain.Client.CanExecuteActionArgs e)
     {
-      return _obj.Status == Sungero.Workflow.Assignment.Status.InProcess && _obj.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault() == null;
+      return _obj.Status == Sungero.Workflow.Assignment.Status.InProcess && !_obj.DraftActionItemGroup.ActionItemExecutionTasks.Any();
     }
 
     public virtual void OpenActionItem(Sungero.Domain.Client.ExecuteActionArgs e)
@@ -86,9 +86,12 @@ namespace GD.MainEDMS.Client
       }
       else if((draftActionItem != null &&
                draftActionItem.CoAssignees.Any() &&
-               draftActionItem.CoAssigneesDeadline <= Calendar.Now) ||
+               draftActionItem.CoAssigneesDeadline != null &&
+               ((draftActionItem.CoAssigneesDeadline.Value.HasTime() && draftActionItem.CoAssigneesDeadline <= Calendar.Now) ||
+                (!draftActionItem.CoAssigneesDeadline.Value.HasTime() && draftActionItem.CoAssigneesDeadline <= Calendar.Now.Date))) ||
               (draftActionItem != null &&
-               draftActionItem.ActionItemParts.Any(x => x.CoAssigneesDeadline <= Calendar.Now)))
+               draftActionItem.ActionItemParts.Any(x => x.CoAssigneesDeadline != null && ((x.CoAssigneesDeadline.Value.HasTime() &&  x.CoAssigneesDeadline < Calendar.Now) ||
+                                                                                          (!x.CoAssigneesDeadline.Value.HasTime() && x.CoAssigneesDeadline < Calendar.Now.Date)))))
       {
         e.AddError(GD.MainSolution.ActionItemExecutionTasks.Resources.CoexecutorDeadlineLessThenTodayCorrectIt);
         e.Cancel();
@@ -135,7 +138,7 @@ namespace GD.MainEDMS.Client
 
     public virtual bool CanSendForExecute(Sungero.Workflow.Client.CanExecuteResultActionArgs e)
     {
-      return _obj.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault() != null;
+      return _obj.DraftActionItemGroup.ActionItemExecutionTasks.Any();
     }
 
     public virtual void Explored(Sungero.Workflow.Client.ExecuteResultActionArgs e)
@@ -220,7 +223,7 @@ namespace GD.MainEDMS.Client
 
     public virtual bool CanSendForReview(Sungero.Workflow.Client.CanExecuteResultActionArgs e)
     {
-      return _obj.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault() != null;
+      return _obj.DraftActionItemGroup.ActionItemExecutionTasks.Any();
     }
 
   }
