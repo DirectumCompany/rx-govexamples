@@ -172,16 +172,6 @@ namespace GD.MainSolution.Server
     }
     
     /// <summary>
-    /// Выдать права на вложения поручения.
-    /// </summary>
-    /// <param name="attachmentGroup"> Группа вложения.</param>
-    /// <param name="needGrantAccessRightsToPerformer"> Нужно ли выдать права исполнителю.</param>
-    public virtual void GrantRightsToAttachmentsGD(List<Sungero.Domain.Shared.IEntity> attachmentGroup, bool needGrantRightToPerformer)
-    {
-      GrantAccessRightsToAttachments(attachmentGroup, needGrantRightToPerformer);
-    }
-    
-    /// <summary>
     /// Отправить проект резолюции на исполнение.
     /// </summary>
     /// <param name="draftResolution">Проект резолюции.</param>

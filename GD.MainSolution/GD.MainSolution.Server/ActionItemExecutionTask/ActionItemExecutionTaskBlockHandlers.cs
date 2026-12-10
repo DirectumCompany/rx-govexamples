@@ -46,44 +46,8 @@ namespace GD.MainSolution.Server.ActionItemExecutionTaskBlocks
       if (Functions.ActionItemExecutionTask.GetSecretary(Employees.As(assignment.Performer)) != null)
       {
         Logger.DebugFormat("ExecuteActionItemBlockCompleteAssignment with secretaries as task id {0}", _obj.Id.ToString());
-        // Переписка.
-        _obj.Report = assignment.ActiveText;
         
-        // Завершить задание на продление срока, если оно есть.
-        var extendDeadlineTasks = Sungero.Docflow.DeadlineExtensionTasks.GetAll(j => Equals(j.ParentAssignment, assignment) &&
-                                                                                j.Status == Sungero.Workflow.Task.Status.InProcess);
-        foreach (var extendDeadlineTask in extendDeadlineTasks)
-          extendDeadlineTask.Abort();
-        
-        // Завершить задание на продление срока, если оно есть.
-        var newExtendDeadlineTasks = Sungero.Docflow.DeadlineExtensionTasks.GetAll(j => Equals(j.ParentAssignment, assignment) &&
-                                                                                   j.Status == Sungero.Workflow.Task.Status.InProcess);
-        foreach (var newExtendDeadlineTask in newExtendDeadlineTasks)
-          newExtendDeadlineTask.Abort();
-        
-        // Завершить задание на запрос отчёта, если оно есть.
-        var reportRequestTasks = Sungero.RecordManagement.StatusReportRequestTasks.GetAll(r => Equals(r.ParentTask, assignment.Task) &&
-                                                                                          r.Status == Sungero.Workflow.Task.Status.InProcess);
-        foreach (var reportRequestTask in reportRequestTasks)
-          reportRequestTask.Abort();
-        
-        // Рекурсивно прекратить подзадачи.
-        if (assignment.NeedAbortChildActionItems ?? false)
-          MainSolution.Module.RecordManagement.PublicFunctions.Module.AbortSubtasksAndSendNoticesGD(_obj, assignment.Performer, ActionItemExecutionTasks.Resources.AutoAbortingReason);
-        
-        // Выдать права на вложенные документы.
-        Functions.ActionItemExecutionTask.GrantRightsToAttachmentsGD(_obj, _obj.ResultGroup.All.ToList(), false);
-        
-        // Связать документы из группы "Результаты исполнения" с основным документом.
-        var mainDocument = _obj.DocumentsGroup.OfficialDocuments.FirstOrDefault();
-        if (mainDocument != null)
-        {
-          foreach (var document in _obj.ResultGroup.OfficialDocuments.Where(d => !Equals(d, mainDocument)))
-          {
-            document.Relations.AddFrom(Sungero.RecordManagement.Constants.Module.SimpleRelationRelationName, mainDocument);
-            document.Save();
-          }
-        }
+        base.ExecuteActionItemBlockCompleteAssignment(assignment);
         
         if (assignment.Result == MainSolution.ActionItemExecutionAssignment.Result.Done)
         {
