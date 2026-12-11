@@ -73,9 +73,9 @@ namespace GD.MainEDMS.Server.PrepareDraftActionItemTaskBlocks
       if (executionAssignment == null)
         throw AppliedCodeException.Create(GD.MainEDMS.PrepareDraftActionItemTasks.Resources.ActionItemAssignmentDoesNotExistFormat(_obj.ParentActionItemTask));
       
-      if (executionAssignment != null && assignment.Result == MainEDMS.PrepareDraftActionItemAssignment.Result.Explored)
+      if (assignment.Result == MainEDMS.PrepareDraftActionItemAssignment.Result.Explored)
         executionAssignment.Complete(Sungero.RecordManagement.ActionItemExecutionAssignment.Result.Done);
-      else if (executionAssignment != null && assignment.Result != MainEDMS.PrepareDraftActionItemAssignment.Result.SendForReview)
+      else if (assignment.Result != MainEDMS.PrepareDraftActionItemAssignment.Result.SendForReview)
         executionAssignment.HideAssignmentGD = false;
       
       if (assignment.Result == MainEDMS.PrepareDraftActionItemAssignment.Result.SendForExecute)

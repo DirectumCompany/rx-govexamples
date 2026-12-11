@@ -110,7 +110,7 @@
     <value>Complete with Result "Send for execute"</value>
   </data>
   <data name="Action_SendForExecuteConfirmationMessage" xml:space="preserve">
-    <value>Complete the assignment with result "SendForExecute"?</value>
+    <value>Complete the assignment with result "Send for execute"?</value>
   </data>
   <data name="Action_SendForExecuteDescription" xml:space="preserve">
     <value>Complete the assignment with result "Send for execute"</value>
