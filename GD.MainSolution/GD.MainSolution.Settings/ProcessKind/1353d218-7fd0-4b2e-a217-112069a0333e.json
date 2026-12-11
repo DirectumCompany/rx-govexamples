@@ -1,7 +1,74 @@
 {
   "$type": "Sungero.DataExport.ExportingObject, Sungero.DataExport",
   "TaskType": "c290b098-12c7-487d-bb38-73e2c98f9789",
-  "Criteria": "{\"$type\":\"Sungero.NoCode.Expression.UnionExpression, Sungero.NoCode.Expression\",\"Expressions\":[{\"$type\":\"Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression\",\"LeftExpression\":{\"$type\":\"Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression\",\"Tokens\":[{\"$type\":\"Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression\",\"Id\":\"c290b098-12c7-487d-bb38-73e2c98f9789\"},{\"$type\":\"Sungero.NoCode.Expression.Tokens.MetadataPropertyToken, Sungero.NoCode.Expression\",\"Id\":\"a01b4034-c56e-42e4-8396-6da1c294869d\",\"ParentTypeId\":\"c290b098-12c7-487d-bb38-73e2c98f9789\"}],\"Version\":3},\"Operator\":{\"$type\":\"Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression\",\"Name\":\"IsNotEqual\",\"ParentTypeId\":\"04608308-d517-4988-93b4-4312c3ed0c4c\",\"Parameters\":[{\"$type\":\"Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression\",\"Name\":\"object1\",\"Type\":\"System.Object, System.Private.CoreLib\"},{\"$type\":\"Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression\",\"Name\":\"object2\",\"Type\":\"System.Object, System.Private.CoreLib\"}]},\"RightExpression\":{\"$type\":\"Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression\",\"Tokens\":[{\"$type\":\"Sungero.NoCode.Expression.Tokens.ValueToken, Sungero.NoCode.Expression\",\"Value\":\"True\",\"ValueType\":\"System.Nullable`1[[System.Boolean, System.Private.CoreLib]], System.Private.CoreLib\"}],\"Version\":3},\"LogicalOperator\":null,\"Version\":3}],\"Version\":0}",
+  "Criteria": {
+    "$type": "Sungero.NoCode.Expression.UnionExpression, Sungero.NoCode.Expression",
+    "Expressions": {
+      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.BaseExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
+      "$values": [
+        {
+          "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
+          "LeftExpression": {
+            "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+            "Description": "Задача → Составное поручение",
+            "Tokens": {
+              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
+              "$values": [
+                {
+                  "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
+                  "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
+                },
+                {
+                  "$type": "Sungero.NoCode.Expression.Tokens.MetadataPropertyToken, Sungero.NoCode.Expression",
+                  "Id": "a01b4034-c56e-42e4-8396-6da1c294869d",
+                  "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789"
+                }
+              ]
+            },
+            "Version": 3
+          },
+          "Operator": {
+            "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
+            "Name": "IsNotEqual",
+            "ParentTypeId": "04608308-d517-4988-93b4-4312c3ed0c4c",
+            "Parameters": {
+              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
+              "$values": [
+                {
+                  "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
+                  "Name": "object1",
+                  "Type": "System.Object, System.Private.CoreLib"
+                },
+                {
+                  "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
+                  "Name": "object2",
+                  "Type": "System.Object, System.Private.CoreLib"
+                }
+              ]
+            }
+          },
+          "RightExpression": {
+            "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+            "Description": "True",
+            "Tokens": {
+              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
+              "$values": [
+                {
+                  "$type": "Sungero.NoCode.Expression.Tokens.ValueToken, Sungero.NoCode.Expression",
+                  "Value": "True",
+                  "ValueType": "System.Nullable`1[[System.Boolean, System.Private.CoreLib]], System.Private.CoreLib"
+                }
+              ]
+            },
+            "Version": 3
+          },
+          "LogicalOperator": null,
+          "Version": 3
+        }
+      ]
+    },
+    "Version": 0
+  },
   "Priority": 10,
   "Scheme": {
     "$type": "Sungero.Workflow.Server.NoCode.ExportingRouteScheme, Sungero.Workflow.Server",
@@ -258,15 +325,6 @@
             },
             {
               "$type": "Sungero.Workflow.Layout.BlockLayout, Sungero.Workflow.Blocks",
-              "BlockId": "SE_61",
-              "Bounds": {
-                "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                "X": -110.0,
-                "Y": 530.0
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.BlockLayout, Sungero.Workflow.Blocks",
               "BlockId": "SE_1",
               "Bounds": {
                 "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
@@ -276,56 +334,11 @@
             },
             {
               "$type": "Sungero.Workflow.Layout.BlockLayout, Sungero.Workflow.Blocks",
-              "BlockId": "SE_56",
-              "Bounds": {
-                "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                "X": 390.0,
-                "Y": 400.0
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.BlockLayout, Sungero.Workflow.Blocks",
               "BlockId": "SE_62",
               "Bounds": {
                 "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                "X": -110.0,
+                "X": -170.0,
                 "Y": 400.0
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.BlockLayout, Sungero.Workflow.Blocks",
-              "BlockId": "SE_59",
-              "Bounds": {
-                "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                "X": 630.0,
-                "Y": 400.0
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.BlockLayout, Sungero.Workflow.Blocks",
-              "BlockId": "SE_55",
-              "Bounds": {
-                "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                "X": 290.0,
-                "Y": 0.0
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.BlockLayout, Sungero.Workflow.Blocks",
-              "BlockId": "SE_60",
-              "Bounds": {
-                "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                "X": 640.0,
-                "Y": 720.0
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.BlockLayout, Sungero.Workflow.Blocks",
-              "BlockId": "SE_64",
-              "Bounds": {
-                "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                "X": 290.0,
-                "Y": 720.0
               }
             },
             {
@@ -380,6 +393,15 @@
                 "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
                 "X": 20.0,
                 "Y": -120.0
+              }
+            },
+            {
+              "$type": "Sungero.Workflow.Layout.BlockLayout, Sungero.Workflow.Blocks",
+              "BlockId": "SE_74",
+              "Bounds": {
+                "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
+                "X": 200.0,
+                "Y": 160.0
               }
             }
           ]
@@ -1412,141 +1434,6 @@
             },
             {
               "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 2,
-              "EdgeId": 125,
-              "OriginAnchor": 0,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 630.0,
-                    "Y": 425.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 440.0,
-                    "Y": 425.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 3,
-              "EdgeId": 126,
-              "OriginAnchor": 2,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 680.0,
-                    "Y": 425.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 765.0,
-                    "Y": 425.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 765.0,
-                    "Y": 720.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 18,
-              "EdgeId": 127,
-              "OriginAnchor": 18,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 890.0,
-                    "Y": 755.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 910.0,
-                    "Y": 755.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 910.0,
-                    "Y": 350.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 560.0,
-                    "Y": 350.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 560.0,
-                    "Y": 35.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 540.0,
-                    "Y": 35.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 1,
-              "EdgeId": 120,
-              "OriginAnchor": 10,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 415.0,
-                    "Y": 70.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 415.0,
-                    "Y": 400.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 1,
-              "EdgeId": 131,
-              "OriginAnchor": 0,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": -110.0,
-                    "Y": 555.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": -145.0,
-                    "Y": 555.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": -145.0,
-                    "Y": 690.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
               "DestinationAnchor": 0,
               "EdgeId": 133,
               "OriginAnchor": 10,
@@ -1565,118 +1452,8 @@
                   },
                   {
                     "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": -110.0,
+                    "X": -170.0,
                     "Y": 425.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 2,
-              "EdgeId": 134,
-              "OriginAnchor": 0,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 390.0,
-                    "Y": 425.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": -60.0,
-                    "Y": 425.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 1,
-              "EdgeId": 135,
-              "OriginAnchor": 3,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": -85.0,
-                    "Y": 450.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": -85.0,
-                    "Y": 530.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 1,
-              "EdgeId": 124,
-              "OriginAnchor": 18,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 540.0,
-                    "Y": 35.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 655.0,
-                    "Y": 35.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 655.0,
-                    "Y": 400.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 18,
-              "EdgeId": 128,
-              "OriginAnchor": 15,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 640.0,
-                    "Y": 755.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 540.0,
-                    "Y": 755.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 3,
-              "EdgeId": 137,
-              "OriginAnchor": 3,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 415.0,
-                    "Y": 720.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 415.0,
-                    "Y": 450.0
                   }
                 ]
               }
@@ -1933,27 +1710,6 @@
             },
             {
               "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 15,
-              "EdgeId": 151,
-              "OriginAnchor": 2,
-              "PathPoints": {
-                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-                "$values": [
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 230.0,
-                    "Y": 35.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 290.0,
-                    "Y": 35.0
-                  }
-                ]
-              }
-            },
-            {
-              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
               "DestinationAnchor": 0,
               "EdgeId": 155,
               "OriginAnchor": 15,
@@ -1985,35 +1741,51 @@
             },
             {
               "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
+              "DestinationAnchor": 3,
+              "EdgeId": 158,
+              "OriginAnchor": 2,
+              "PathPoints": {
+                "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
+                "$values": [
+                  {
+                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
+                    "X": 230.0,
+                    "Y": 35.0
+                  },
+                  {
+                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
+                    "X": 325.0,
+                    "Y": 35.0
+                  },
+                  {
+                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
+                    "X": 325.0,
+                    "Y": 160.0
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
               "DestinationAnchor": 2,
-              "EdgeId": 156,
+              "EdgeId": 159,
               "OriginAnchor": 10,
               "PathPoints": {
                 "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
                 "$values": [
                   {
                     "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 765.0,
-                    "Y": 790.0
+                    "X": 325.0,
+                    "Y": 230.0
                   },
                   {
                     "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 765.0,
-                    "Y": 810.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 560.0,
-                    "Y": 810.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 560.0,
+                    "X": 325.0,
                     "Y": 425.0
                   },
                   {
                     "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 440.0,
+                    "X": -120.0,
                     "Y": 425.0
                   }
                 ]
@@ -2021,26 +1793,21 @@
             },
             {
               "$type": "Sungero.Workflow.Layout.EdgeLayout, Sungero.Workflow.Blocks",
-              "DestinationAnchor": 3,
-              "EdgeId": 157,
-              "OriginAnchor": 2,
+              "DestinationAnchor": 1,
+              "EdgeId": 160,
+              "OriginAnchor": 3,
               "PathPoints": {
                 "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks]], System.Private.CoreLib",
                 "$values": [
                   {
                     "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": -60.0,
-                    "Y": 555.0
+                    "X": -145.0,
+                    "Y": 450.0
                   },
                   {
                     "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 265.0,
-                    "Y": 555.0
-                  },
-                  {
-                    "$type": "Sungero.Workflow.Layout.Point, Sungero.Workflow.Blocks",
-                    "X": 265.0,
-                    "Y": -550.0
+                    "X": -145.0,
+                    "Y": 690.0
                   }
                 ]
               }
@@ -2061,6 +1828,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Тип поручения",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2099,12 +1867,13 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Соисполнителю (Задача на исполнение поручения)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.Tokens.EnumerationValueToken, Sungero.NoCode.Expression",
-                          "ParentTypeId": "7274a71a-9d64-4618-bacf-b886b295fb48",
+                          "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789",
                           "PropertyId": "86de1b25-85c2-42cc-ade9-a9541f02f30b",
                           "Code": "Additional"
                         }
@@ -2120,7 +1889,7 @@
             "ResultVariableName": "DecisionSE_29Result",
             "Id": "SE_29",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Поручение соисполнителю?",
             "Description": null,
@@ -2170,6 +1939,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Тип поручения",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2208,12 +1978,13 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Составное (Задача на исполнение поручения)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.Tokens.EnumerationValueToken, Sungero.NoCode.Expression",
-                          "ParentTypeId": "7274a71a-9d64-4618-bacf-b886b295fb48",
+                          "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789",
                           "PropertyId": "86de1b25-85c2-42cc-ade9-a9541f02f30b",
                           "Code": "Component"
                         }
@@ -2229,7 +2000,7 @@
             "ResultVariableName": "DecisionSE_46Result",
             "Id": "SE_46",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Пункт составного поручения?",
             "Description": null,
@@ -2257,6 +2028,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → На контроле",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2295,6 +2067,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "True",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2314,6 +2087,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Стартовал",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2352,6 +2126,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Контролер",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2394,6 +2169,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → От",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2432,6 +2208,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Контролер",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2475,7 +2252,7 @@
             "ResultVariableName": "DecisionSE_31Result",
             "Id": "SE_31",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Отправитель не является контролером?",
             "Description": null,
@@ -2509,7 +2286,7 @@
             },
             "Id": "SE_2",
             "BlockTypeId": "38a589db-5de6-44ff-ad1a-eea63d728cef",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Ожидание разблокировки ведущего задания",
             "Description": null,
@@ -2532,7 +2309,7 @@
             "$type": "Sungero.Workflow.ScriptBlock, Sungero.Workflow.Blocks",
             "Id": "SE_22",
             "BlockTypeId": "620ca09d-6726-4579-b270-eddf2421b687",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Назначение участникам прав на документы и задачу",
             "Description": null,
@@ -2560,6 +2337,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Контролер",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2598,6 +2376,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Ведущая задача → Контролер",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2627,7 +2406,7 @@
             "ResultVariableName": "DecisionSE_32Result",
             "Id": "SE_32",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Общий и контролер пункта совпадают?",
             "Description": null,
@@ -2761,7 +2540,7 @@
             "EmbeddedViewForm": null,
             "Id": "SE_25",
             "BlockTypeId": "104c3e36-09a6-4075-ac24-9ad050d5720c",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Уведомление наблюдателей о начале исполнения поручения",
             "Description": null,
@@ -2780,6 +2559,7 @@
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                          "Description": "Задача → Копия → Наблюдатель",
                           "Tokens": {
                             "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                             "$values": [
@@ -2813,6 +2593,7 @@
                   "PropertyId": "18148b0b-301d-4038-9439-42b29f8ef585",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(ThreadSubject_SE_25) → Формат()",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -2882,6 +2663,7 @@
                   "PropertyId": "f705b7e6-0e99-4539-8fbf-370cf830a1a6",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(Subject_SE_25) → Формат(Задача → Тема уведомления о начале исполнения поручения)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -3009,7 +2791,7 @@
                 {
                   "$type": "Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks",
                   "GroupId": "804f50fe-f3da-411b-bb2e-e5373936e029",
-                  "AttachmentsRights": 1,
+                  "AttachmentsRights": "AllPerformersAllAttachments",
                   "AttachmentsRightsType": "179af257-a60f-44b8-97b5-1d5bbd06716b",
                   "AttachmentsRightsTypeString": "179af257-a60f-44b8-97b5-1d5bbd06716b",
                   "IsNotGreaterInitiatorRights": true,
@@ -3018,7 +2800,7 @@
                 {
                   "$type": "Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks",
                   "GroupId": "d44a8df5-3fe9-4a1b-a5a0-e8aaa65820da",
-                  "AttachmentsRights": 1,
+                  "AttachmentsRights": "AllPerformersAllAttachments",
                   "AttachmentsRightsType": "179af257-a60f-44b8-97b5-1d5bbd06716b",
                   "AttachmentsRightsTypeString": "179af257-a60f-44b8-97b5-1d5bbd06716b",
                   "IsNotGreaterInitiatorRights": true,
@@ -3129,7 +2911,7 @@
             "EmbeddedViewForm": null,
             "Id": "SE_27",
             "BlockTypeId": "104c3e36-09a6-4075-ac24-9ad050d5720c",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Уведомление о назначении контролером",
             "Description": null,
@@ -3148,6 +2930,7 @@
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                          "Description": "Задача → Контролер",
                           "Tokens": {
                             "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                             "$values": [
@@ -3176,6 +2959,7 @@
                   "PropertyId": "18148b0b-301d-4038-9439-42b29f8ef585",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(ThreadSubject_SE_27) → Формат()",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -3245,6 +3029,7 @@
                   "PropertyId": "f705b7e6-0e99-4539-8fbf-370cf830a1a6",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(Subject_SE_27) → Формат(Задача → Тема уведомления о назначении контролером)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -3386,7 +3171,7 @@
             "$type": "Sungero.Workflow.AndBlock, Sungero.Workflow.Blocks",
             "Id": "SE_14",
             "BlockTypeId": "3e0a4d3a-2670-4206-b0c1-7fe4898257c5",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "И",
             "Description": null,
@@ -3520,7 +3305,7 @@
             "EmbeddedViewForm": null,
             "Id": "SE_36",
             "BlockTypeId": "104c3e36-09a6-4075-ac24-9ad050d5720c",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Уведомление исполнителю о приемке работ",
             "Description": null,
@@ -3539,6 +3324,7 @@
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                          "Description": "Задача → Исполнитель",
                           "Tokens": {
                             "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                             "$values": [
@@ -3567,6 +3353,7 @@
                   "PropertyId": "18148b0b-301d-4038-9439-42b29f8ef585",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(ThreadSubject_SE_36) → Формат()",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -3636,6 +3423,7 @@
                   "PropertyId": "f705b7e6-0e99-4539-8fbf-370cf830a1a6",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(Subject_SE_36) → Формат(Задача → Тема уведомления о результатах исполнения)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -3864,7 +3652,7 @@
             "EmbeddedViewForm": null,
             "Id": "SE_39",
             "BlockTypeId": "104c3e36-09a6-4075-ac24-9ad050d5720c",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Уведомление инициатору составного поручения об исполнении",
             "Description": null,
@@ -3883,6 +3671,7 @@
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                          "Description": "Задача → Ведущая задача → Отправил",
                           "Tokens": {
                             "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                             "$values": [
@@ -3916,6 +3705,7 @@
                   "PropertyId": "18148b0b-301d-4038-9439-42b29f8ef585",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(ThreadSubject_SE_39) → Формат()",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -3985,6 +3775,7 @@
                   "PropertyId": "f705b7e6-0e99-4539-8fbf-370cf830a1a6",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(Subject_SE_39) → Формат(Задача → Тема уведомления о результатах исполнения)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4213,7 +4004,7 @@
             "EmbeddedViewForm": null,
             "Id": "SE_45",
             "BlockTypeId": "104c3e36-09a6-4075-ac24-9ad050d5720c",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Уведомление инициатору поручения об исполнении",
             "Description": null,
@@ -4232,6 +4023,7 @@
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                          "Description": "Задача → Стартовал",
                           "Tokens": {
                             "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                             "$values": [
@@ -4260,6 +4052,7 @@
                   "PropertyId": "18148b0b-301d-4038-9439-42b29f8ef585",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(ThreadSubject_SE_45) → Формат()",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4329,6 +4122,7 @@
                   "PropertyId": "f705b7e6-0e99-4539-8fbf-370cf830a1a6",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(Subject_SE_45) → Формат(Задача → Тема уведомления о результатах исполнения)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4451,6 +4245,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Контролер",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4489,6 +4284,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Ведущая задача → Отправил",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4517,6 +4313,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Исполнитель",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4555,6 +4352,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Ведущая задача → Отправил",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4603,7 +4401,7 @@
             "ResultVariableName": "DecisionSE_43Result",
             "Id": "SE_43",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Отправитель не исполнитель и не контролер?",
             "Description": null,
@@ -4631,6 +4429,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Исполнитель",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4669,6 +4468,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Стартовал",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4692,6 +4492,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Тип поручения",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4730,12 +4531,13 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Основное (Задача на исполнение поручения)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.Tokens.EnumerationValueToken, Sungero.NoCode.Expression",
-                          "ParentTypeId": "7274a71a-9d64-4618-bacf-b886b295fb48",
+                          "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789",
                           "PropertyId": "86de1b25-85c2-42cc-ade9-a9541f02f30b",
                           "Code": "Main"
                         }
@@ -4769,6 +4571,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Контролер",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4807,6 +4610,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Стартовал",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4850,7 +4654,7 @@
             "ResultVariableName": "DecisionSE_41Result",
             "Id": "SE_41",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Исполнитель и отправитель различаются?",
             "Description": null,
@@ -4878,6 +4682,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → На контроле",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4916,6 +4721,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "True",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4935,6 +4741,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Контролер",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -4973,6 +4780,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Исполнитель",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -5016,7 +4824,7 @@
             "ResultVariableName": "DecisionSE_34Result",
             "Id": "SE_34",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Исполнитель не является контролером?",
             "Description": null,
@@ -5044,6 +4852,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Тип поручения",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -5082,12 +4891,13 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Составное (Задача на исполнение поручения)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.Tokens.EnumerationValueToken, Sungero.NoCode.Expression",
-                          "ParentTypeId": "7274a71a-9d64-4618-bacf-b886b295fb48",
+                          "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789",
                           "PropertyId": "86de1b25-85c2-42cc-ade9-a9541f02f30b",
                           "Code": "Component"
                         }
@@ -5103,7 +4913,7 @@
             "ResultVariableName": "DecisionSE_35Result",
             "Id": "SE_35",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Пункт составного поручения?",
             "Description": null,
@@ -5126,7 +4936,7 @@
             "$type": "Sungero.Workflow.ScriptBlock, Sungero.Workflow.Blocks",
             "Id": "SE_18",
             "BlockTypeId": "0686ce6d-48d7-41b0-9246-089c0768cde0",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Обработка результата исполнения поручения",
             "Description": null,
@@ -5149,7 +4959,7 @@
             "$type": "Sungero.Workflow.OrBlock, Sungero.Workflow.Blocks",
             "Id": "SE_7",
             "BlockTypeId": "14c3bc98-5df9-4b54-8af6-7ce08f942816",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "ИЛИ",
             "Description": null,
@@ -5172,7 +4982,7 @@
             "$type": "Sungero.Workflow.OrBlock, Sungero.Workflow.Blocks",
             "Id": "SE_16",
             "BlockTypeId": "14c3bc98-5df9-4b54-8af6-7ce08f942816",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "ИЛИ",
             "Description": null,
@@ -5200,6 +5010,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Соисполнители",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -5258,7 +5069,7 @@
             "ResultVariableName": "DecisionSE_10Result",
             "Id": "SE_10",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Поручение с соисполнителями?",
             "Description": null,
@@ -5281,7 +5092,7 @@
             "$type": "Sungero.Workflow.OrBlock, Sungero.Workflow.Blocks",
             "Id": "SE_30",
             "BlockTypeId": "14c3bc98-5df9-4b54-8af6-7ce08f942816",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "ИЛИ",
             "Description": null,
@@ -5304,7 +5115,7 @@
             "$type": "Sungero.Workflow.OrBlock, Sungero.Workflow.Blocks",
             "Id": "SE_54",
             "BlockTypeId": "14c3bc98-5df9-4b54-8af6-7ce08f942816",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "ИЛИ",
             "Description": null,
@@ -5327,7 +5138,7 @@
             "$type": "Sungero.Workflow.OrBlock, Sungero.Workflow.Blocks",
             "Id": "SE_57",
             "BlockTypeId": "14c3bc98-5df9-4b54-8af6-7ce08f942816",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "ИЛИ",
             "Description": null,
@@ -5497,7 +5308,7 @@
             "EmbeddedViewForm": null,
             "Id": "SE_6",
             "BlockTypeId": "78f5cfbb-ac33-4781-ad76-92398ce0521d",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Приемка работ контролером",
             "Description": null,
@@ -5516,6 +5327,7 @@
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                          "Description": "Задача → Контролер",
                           "Tokens": {
                             "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                             "$values": [
@@ -5544,6 +5356,7 @@
                   "PropertyId": "2e5159c1-1033-4fa9-aacf-51e656b797bb",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(Subject_SE_6) → Формат(Задача → Тема задания на приемку работ контролером)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -5647,6 +5460,7 @@
                   "PropertyId": "f578d761-f350-42f5-9f8f-a362a75f3a77",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(ThreadSubject_SE_6) → Формат()",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -5716,6 +5530,7 @@
                   "PropertyId": "c662748c-23dd-4e17-984e-decd4a5ed92b",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Срок приемки по умолчанию(Задача → Контролер)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -5794,6 +5609,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Контролер",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -5851,6 +5667,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Контролер",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -5889,6 +5706,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Исполнитель",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -5932,95 +5750,9 @@
             "ResultVariableName": "DecisionSE_5Result",
             "Id": "SE_5",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Поручение на контроле?",
-            "Description": null,
-            "ProcessStagesDisplayMode": null,
-            "CustomTypeProperties": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "ParameterOperations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.ParameterOperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "Operations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Operations.OperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "TimeoutErrorsCount": 0
-          },
-          {
-            "$type": "Sungero.Workflow.DecisionBlock, Sungero.Workflow.Blocks",
-            "ConditionExpressions": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
-              "$values": [
-                {
-                  "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
-                  "LeftExpression": {
-                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                    "Tokens": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
-                          "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                        },
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.MetadataPropertyToken, Sungero.NoCode.Expression",
-                          "Id": "ef6c6222-ca60-48bf-853b-82a35e5f3607",
-                          "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                        }
-                      ]
-                    },
-                    "Version": 3
-                  },
-                  "Operator": {
-                    "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
-                    "Name": "IsEqual",
-                    "ParentTypeId": "04608308-d517-4988-93b4-4312c3ed0c4c",
-                    "Parameters": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                          "Name": "object1",
-                          "Type": "System.Nullable`1[[System.Boolean, System.Private.CoreLib]], System.Private.CoreLib"
-                        },
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                          "Name": "object2",
-                          "Type": "System.Nullable`1[[System.Boolean, System.Private.CoreLib]], System.Private.CoreLib"
-                        }
-                      ]
-                    }
-                  },
-                  "RightExpression": {
-                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                    "Tokens": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.ValueToken, Sungero.NoCode.Expression",
-                          "Value": "True",
-                          "ValueType": "System.Nullable`1[[System.Boolean, System.Private.CoreLib]], System.Private.CoreLib"
-                        }
-                      ]
-                    },
-                    "Version": 3
-                  },
-                  "LogicalOperator": null,
-                  "Version": 3
-                }
-              ]
-            },
-            "ResultVariableName": "DecisionSE_61Result",
-            "Id": "SE_61",
-            "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
-            "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
-            "Title": "Скорректировано",
             "Description": null,
             "ProcessStagesDisplayMode": null,
             "CustomTypeProperties": {
@@ -6204,7 +5936,7 @@
             "EmbeddedViewForm": null,
             "Id": "SE_1",
             "BlockTypeId": "d7933064-9ea2-4fd1-861d-bb5ec9ae8487",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Исполнение поручения",
             "Description": null,
@@ -6223,6 +5955,7 @@
                       "$values": [
                         {
                           "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                          "Description": "Задача → Исполнитель",
                           "Tokens": {
                             "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                             "$values": [
@@ -6251,6 +5984,7 @@
                   "PropertyId": "c662748c-23dd-4e17-984e-decd4a5ed92b",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Срок",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -6275,6 +6009,7 @@
                   "PropertyId": "2e5159c1-1033-4fa9-aacf-51e656b797bb",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(Subject_SE_1) → Формат(Задача → Тема задания на исполнение поручения)",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -6378,6 +6113,7 @@
                   "PropertyId": "f578d761-f350-42f5-9f8f-a362a75f3a77",
                   "Expression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(ThreadSubject_SE_1) → Формат()",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -6464,1059 +6200,14 @@
             "TimeoutErrorsCount": 0
           },
           {
-            "$type": "Sungero.Workflow.OrBlock, Sungero.Workflow.Blocks",
-            "Id": "SE_56",
-            "BlockTypeId": "14c3bc98-5df9-4b54-8af6-7ce08f942816",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
-            "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
-            "Title": "ИЛИ",
-            "Description": null,
-            "ProcessStagesDisplayMode": null,
-            "CustomTypeProperties": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "ParameterOperations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.ParameterOperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "Operations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Operations.OperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "TimeoutErrorsCount": 0
-          },
-          {
             "$type": "Sungero.Workflow.AndBlock, Sungero.Workflow.Blocks",
             "Id": "SE_62",
             "BlockTypeId": "3e0a4d3a-2670-4206-b0c1-7fe4898257c5",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "И",
             "Description": null,
             "ProcessStagesDisplayMode": null,
-            "CustomTypeProperties": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "ParameterOperations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.ParameterOperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "Operations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Operations.OperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "TimeoutErrorsCount": 0
-          },
-          {
-            "$type": "Sungero.Workflow.DecisionBlock, Sungero.Workflow.Blocks",
-            "ConditionExpressions": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
-              "$values": [
-                {
-                  "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
-                  "LeftExpression": {
-                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                    "Tokens": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
-                          "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                        },
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.MetadataPropertyToken, Sungero.NoCode.Expression",
-                          "Id": "fe5465e9-2f3c-4026-8ce7-d26dffa70c81",
-                          "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                        }
-                      ]
-                    },
-                    "Version": 3
-                  },
-                  "Operator": {
-                    "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
-                    "Name": "IsNotEqual",
-                    "ParentTypeId": "04608308-d517-4988-93b4-4312c3ed0c4c",
-                    "Parameters": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                          "Name": "object1",
-                          "Type": "Sungero.RecordManagement.IActionItemExecutionTask, Sungero.Domain.Interfaces"
-                        },
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                          "Name": "object2",
-                          "Type": "Sungero.RecordManagement.IActionItemExecutionTask, Sungero.Domain.Interfaces"
-                        }
-                      ]
-                    }
-                  },
-                  "RightExpression": {
-                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                    "Tokens": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.ValueToken, Sungero.NoCode.Expression",
-                          "Value": null,
-                          "ValueType": "Sungero.RecordManagement.IActionItemExecutionTask, Sungero.Domain.Interfaces"
-                        }
-                      ]
-                    },
-                    "Version": 3
-                  },
-                  "LogicalOperator": null,
-                  "Version": 3
-                }
-              ]
-            },
-            "ResultVariableName": "DecisionSE_59Result",
-            "Id": "SE_59",
-            "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
-            "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
-            "Title": "Создан проект поручения?",
-            "Description": null,
-            "ProcessStagesDisplayMode": null,
-            "CustomTypeProperties": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "ParameterOperations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.ParameterOperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "Operations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Operations.OperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "TimeoutErrorsCount": 0
-          },
-          {
-            "$type": "Sungero.Workflow.AssignmentBlock, Sungero.Workflow.Blocks",
-            "ResultVariableName": "AssignmentSE_55Result",
-            "Result": null,
-            "NoPerformersResult": null,
-            "Instruction": null,
-            "IsStopped": false,
-            "IsParallel": false,
-            "IsCompetitive": false,
-            "IsWithAbsences": false,
-            "AbsoluteDeadline": "0001-01-01T00:00:00",
-            "RelativeDeadline": "04:00:00",
-            "RelativeDeadlineDays": null,
-            "RelativeDeadlineHours": 4.0,
-            "RelativeDeadlineTimeBase": null,
-            "AbsoluteDeadlineInternal": "0001-01-01T00:00:00",
-            "HasStopDeadline": false,
-            "AbsoluteStopAssignmentsDeadline": "0001-01-01T00:00:00",
-            "RelativeStopAssignmentsDeadline": "00:00:00",
-            "RelativeStopDeadlineDays": null,
-            "RelativeStopDeadlineHours": null,
-            "AbsoluteStopAssignmentsDeadlineInternal": "0001-01-01T00:00:00",
-            "ExecutionResults": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[System.String, System.Private.CoreLib]], System.Private.CoreLib",
-              "$values": [
-                "SendForReview",
-                "Explored",
-                "SendForExecute"
-              ]
-            },
-            "CustomExecutionResults": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.BlockCustomExecutionResult.CustomExecutionResult, Sungero.Workflow.Interfaces]], System.Private.CoreLib",
-              "$values": []
-            },
-            "StopResults": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[System.String, System.Private.CoreLib]], System.Private.CoreLib",
-              "$values": []
-            },
-            "SidsOfPerformers": {
-              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-              "$values": []
-            },
-            "Text": null,
-            "Author": "00000000-0000-0000-0000-000000000000",
-            "GroupsAttachmentsRights": {
-              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks]], System.ObjectModel",
-              "$values": []
-            },
-            "AttachmentGroupsSettings": {
-              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces]], System.ObjectModel",
-              "$values": [
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "804f50fe-f3da-411b-bb2e-e5373936e029",
-                  "PreviousGroupId": "00000000-0000-0000-0000-000000000000",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": true,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "804f50fe-f3da-411b-bb2e-e5373936e029",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "d44a8df5-3fe9-4a1b-a5a0-e8aaa65820da",
-                  "PreviousGroupId": "804f50fe-f3da-411b-bb2e-e5373936e029",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": true,
-                  "IsParentTaskGroup": true,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": true,
-                  "NeedLoadFromParent": false,
-                  "Id": "d44a8df5-3fe9-4a1b-a5a0-e8aaa65820da",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "13a98dcd-c5ec-4fd0-a682-424613f615d4",
-                  "PreviousGroupId": "00000000-0000-0000-0000-000000000000",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": true,
-                  "IsParentTaskGroup": true,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "13a98dcd-c5ec-4fd0-a682-424613f615d4",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "6977b087-9b93-4527-9d0f-24d0e8b7ce88",
-                  "PreviousGroupId": "13a98dcd-c5ec-4fd0-a682-424613f615d4",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": true,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "6977b087-9b93-4527-9d0f-24d0e8b7ce88",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "5741e9df-36c3-4ab2-89a6-4b44772f0077",
-                  "PreviousGroupId": "6977b087-9b93-4527-9d0f-24d0e8b7ce88",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": false,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "5741e9df-36c3-4ab2-89a6-4b44772f0077",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "38e4a888-02f2-4b2f-8e74-87ca88c7ada4",
-                  "PreviousGroupId": "5741e9df-36c3-4ab2-89a6-4b44772f0077",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": true,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "38e4a888-02f2-4b2f-8e74-87ca88c7ada4",
-                  "IsRequired": false
-                }
-              ]
-            },
-            "Subject": null,
-            "ThreadSubject": null,
-            "TypeName": null,
-            "ModuleServerAssemblyName": null,
-            "TypeGuid": "ab2c30c0-072f-4595-ac10-312f59223cda",
-            "CreatedEntitiesIds": {
-              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Int64, System.Private.CoreLib]], System.ObjectModel",
-              "$values": []
-            },
-            "DefaultViewForm": null,
-            "EmbeddedViewForm": null,
-            "Id": "SE_55",
-            "BlockTypeId": "28e7cdc6-a9a9-423b-84ff-f27d006ac548",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
-            "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
-            "Title": "Подготовка подчиненного поручения",
-            "Description": null,
-            "ProcessStagesDisplayMode": null,
-            "PropertyExpressions": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
-              "$values": [
-                {
-                  "$type": "Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression",
-                  "PropertyName": "Subject",
-                  "PropertyId": "2e5159c1-1033-4fa9-aacf-51e656b797bb",
-                  "Expression": {
-                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                    "Tokens": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
-                          "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                        },
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
-                          "Name": "GetRouteSchemeLocalizedString",
-                          "ParentTypeId": "92491aa6-c4df-4f46-a807-ebdd337bda74",
-                          "Parameters": {
-                            "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                            "$values": [
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                "Name": "task",
-                                "Type": "Sungero.Workflow.ITask, Sungero.Workflow.Interfaces"
-                              },
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                "Expression": {
-                                  "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                                  "$values": [
-                                    {
-                                      "$type": "Sungero.NoCode.Expression.Tokens.ValueToken, Sungero.NoCode.Expression",
-                                      "Value": "Subject_SE_55",
-                                      "ValueType": "System.String, System.Private.CoreLib"
-                                    }
-                                  ]
-                                },
-                                "Name": "localizationStringId",
-                                "Type": "System.String, System.Private.CoreLib"
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
-                          "Name": "Format",
-                          "ParentTypeId": "04608308-d517-4988-93b4-4312c3ed0c4c",
-                          "Parameters": {
-                            "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                            "$values": [
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                "Name": "template",
-                                "Type": "System.String, System.Private.CoreLib"
-                              },
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParamsParameter, Sungero.NoCode.Expression",
-                                "Parameters": {
-                                  "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                                  "$values": [
-                                    {
-                                      "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                      "Expression": {
-                                        "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                                        "$values": [
-                                          {
-                                            "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
-                                            "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                                          },
-                                          {
-                                            "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
-                                            "Name": "GetPrepareDraftActionItemAssignmentDefaultSubject",
-                                            "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789",
-                                            "Parameters": {
-                                              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                                              "$values": [
-                                                {
-                                                  "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                                  "Name": "task",
-                                                  "Type": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
-                                                }
-                                              ]
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      "Name": "Subject",
-                                      "Type": "System.Object, System.Private.CoreLib"
-                                    }
-                                  ]
-                                },
-                                "Name": "args",
-                                "Type": "System.Object[], System.Private.CoreLib"
-                              }
-                            ]
-                          }
-                        }
-                      ]
-                    },
-                    "Version": 3
-                  },
-                  "Version": 0
-                },
-                {
-                  "$type": "Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression",
-                  "PropertyName": "SidsOfPerformers",
-                  "PropertyId": "ef35d829-3db7-4f11-acb3-1b833fd49234",
-                  "Expression": {
-                    "$type": "Sungero.NoCode.Expression.UnionExpression, Sungero.NoCode.Expression",
-                    "Expressions": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.BaseExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                          "Tokens": {
-                            "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                            "$values": [
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
-                                "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                              },
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
-                                "Name": "GetAssistantsWhoPrepareDraftResolution",
-                                "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789",
-                                "Parameters": {
-                                  "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                                  "$values": [
-                                    {
-                                      "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                      "Name": "task",
-                                      "Type": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
-                                    }
-                                  ]
-                                }
-                              }
-                            ]
-                          },
-                          "Version": 3
-                        }
-                      ]
-                    },
-                    "Version": 0
-                  },
-                  "Version": 0
-                }
-              ]
-            },
-            "CustomTypeProperties": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "ParameterOperations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.ParameterOperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "Operations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Operations.OperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "TimeoutErrorsCount": 0
-          },
-          {
-            "$type": "Sungero.Workflow.AssignmentBlock, Sungero.Workflow.Blocks",
-            "ResultVariableName": "AssignmentSE_60Result",
-            "Result": null,
-            "NoPerformersResult": null,
-            "Instruction": null,
-            "IsStopped": false,
-            "IsParallel": false,
-            "IsCompetitive": false,
-            "IsWithAbsences": false,
-            "AbsoluteDeadline": "0001-01-01T00:00:00",
-            "RelativeDeadline": "00:00:00",
-            "RelativeDeadlineDays": null,
-            "RelativeDeadlineHours": null,
-            "RelativeDeadlineTimeBase": null,
-            "AbsoluteDeadlineInternal": "0001-01-01T00:00:00",
-            "HasStopDeadline": false,
-            "AbsoluteStopAssignmentsDeadline": "0001-01-01T00:00:00",
-            "RelativeStopAssignmentsDeadline": "00:00:00",
-            "RelativeStopDeadlineDays": null,
-            "RelativeStopDeadlineHours": null,
-            "AbsoluteStopAssignmentsDeadlineInternal": "0001-01-01T00:00:00",
-            "ExecutionResults": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[System.String, System.Private.CoreLib]], System.Private.CoreLib",
-              "$values": [
-                "Informed",
-                "DocsRework",
-                "DraftResRework",
-                "Forward",
-                "ResPassed",
-                "ActionItemsSent",
-                "DraftResApprove"
-              ]
-            },
-            "CustomExecutionResults": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.BlockCustomExecutionResult.CustomExecutionResult, Sungero.Workflow.Interfaces]], System.Private.CoreLib",
-              "$values": [
-                {
-                  "$type": "Sungero.Workflow.BlockCustomExecutionResult.CustomExecutionResult, Sungero.Workflow.Interfaces",
-                  "Name": "DocsRework",
-                  "FromMetadata": true,
-                  "ActionGuid": "69ab8bfc-19dd-4a4b-879e-18e41946a47f",
-                  "IconName": null,
-                  "IsHidden": true
-                },
-                {
-                  "$type": "Sungero.Workflow.BlockCustomExecutionResult.CustomExecutionResult, Sungero.Workflow.Interfaces",
-                  "Name": "Forward",
-                  "FromMetadata": true,
-                  "ActionGuid": "15a894ef-15aa-4bae-a5d2-7d25aee7dbaf",
-                  "IconName": null,
-                  "IsHidden": true
-                },
-                {
-                  "$type": "Sungero.Workflow.BlockCustomExecutionResult.CustomExecutionResult, Sungero.Workflow.Interfaces",
-                  "Name": "ResPassed",
-                  "FromMetadata": true,
-                  "ActionGuid": "e828e833-64a4-4460-8582-922497b89ed9",
-                  "IconName": null,
-                  "IsHidden": true
-                },
-                {
-                  "$type": "Sungero.Workflow.BlockCustomExecutionResult.CustomExecutionResult, Sungero.Workflow.Interfaces",
-                  "Name": "ActionItemsSent",
-                  "FromMetadata": true,
-                  "ActionGuid": "efd122c4-9bde-4e54-a053-c1e87a044416",
-                  "IconName": null,
-                  "IsHidden": true
-                }
-              ]
-            },
-            "StopResults": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[System.String, System.Private.CoreLib]], System.Private.CoreLib",
-              "$values": []
-            },
-            "SidsOfPerformers": {
-              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-              "$values": []
-            },
-            "Text": null,
-            "Author": "00000000-0000-0000-0000-000000000000",
-            "GroupsAttachmentsRights": {
-              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks]], System.ObjectModel",
-              "$values": [
-                {
-                  "$type": "Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks",
-                  "GroupId": "bc61466b-2554-46ed-9aa9-c9e32986a0b6",
-                  "AttachmentsRights": 1,
-                  "AttachmentsRightsType": "179af257-a60f-44b8-97b5-1d5bbd06716b",
-                  "AttachmentsRightsTypeString": "179af257-a60f-44b8-97b5-1d5bbd06716b",
-                  "IsNotGreaterInitiatorRights": true,
-                  "IsDowngradeRights": false
-                },
-                {
-                  "$type": "Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks",
-                  "GroupId": "804f50fe-f3da-411b-bb2e-e5373936e029",
-                  "AttachmentsRights": 1,
-                  "AttachmentsRightsType": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "AttachmentsRightsTypeString": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "IsNotGreaterInitiatorRights": true,
-                  "IsDowngradeRights": false
-                },
-                {
-                  "$type": "Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks",
-                  "GroupId": "d44a8df5-3fe9-4a1b-a5a0-e8aaa65820da",
-                  "AttachmentsRights": 1,
-                  "AttachmentsRightsType": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "AttachmentsRightsTypeString": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "IsNotGreaterInitiatorRights": true,
-                  "IsDowngradeRights": false
-                },
-                {
-                  "$type": "Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks",
-                  "GroupId": "13a98dcd-c5ec-4fd0-a682-424613f615d4",
-                  "AttachmentsRights": 1,
-                  "AttachmentsRightsType": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "AttachmentsRightsTypeString": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "IsNotGreaterInitiatorRights": true,
-                  "IsDowngradeRights": false
-                },
-                {
-                  "$type": "Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks",
-                  "GroupId": "93aafc3c-80cf-4f4b-a038-23b9c9fd45e5",
-                  "AttachmentsRights": 1,
-                  "AttachmentsRightsType": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "AttachmentsRightsTypeString": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "IsNotGreaterInitiatorRights": true,
-                  "IsDowngradeRights": false
-                },
-                {
-                  "$type": "Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks",
-                  "GroupId": "5bda572c-3956-4860-91dd-a4a984b268af",
-                  "AttachmentsRights": 1,
-                  "AttachmentsRightsType": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "AttachmentsRightsTypeString": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "IsNotGreaterInitiatorRights": true,
-                  "IsDowngradeRights": false
-                },
-                {
-                  "$type": "Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks",
-                  "GroupId": "2806119c-9cda-4d09-8014-f0f5a05e45fb",
-                  "AttachmentsRights": 1,
-                  "AttachmentsRightsType": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "AttachmentsRightsTypeString": "676a7c2d-f883-4528-b190-84fa0e3cc0f3",
-                  "IsNotGreaterInitiatorRights": true,
-                  "IsDowngradeRights": false
-                },
-                {
-                  "$type": "Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks",
-                  "GroupId": "2bd6a352-e46c-4381-9345-f6ef6a17e0b3",
-                  "AttachmentsRights": 1,
-                  "AttachmentsRightsType": "179af257-a60f-44b8-97b5-1d5bbd06716b",
-                  "AttachmentsRightsTypeString": "179af257-a60f-44b8-97b5-1d5bbd06716b",
-                  "IsNotGreaterInitiatorRights": true,
-                  "IsDowngradeRights": false
-                }
-              ]
-            },
-            "AttachmentGroupsSettings": {
-              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces]], System.ObjectModel",
-              "$values": [
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "804f50fe-f3da-411b-bb2e-e5373936e029",
-                  "PreviousGroupId": "00000000-0000-0000-0000-000000000000",
-                  "IsHidden": true,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": true,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "804f50fe-f3da-411b-bb2e-e5373936e029",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "d44a8df5-3fe9-4a1b-a5a0-e8aaa65820da",
-                  "PreviousGroupId": "804f50fe-f3da-411b-bb2e-e5373936e029",
-                  "IsHidden": true,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": true,
-                  "IsParentTaskGroup": true,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": true,
-                  "NeedLoadFromParent": false,
-                  "Id": "d44a8df5-3fe9-4a1b-a5a0-e8aaa65820da",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "13a98dcd-c5ec-4fd0-a682-424613f615d4",
-                  "PreviousGroupId": "00000000-0000-0000-0000-000000000000",
-                  "IsHidden": true,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": true,
-                  "IsParentTaskGroup": true,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "13a98dcd-c5ec-4fd0-a682-424613f615d4",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "6977b087-9b93-4527-9d0f-24d0e8b7ce88",
-                  "PreviousGroupId": "13a98dcd-c5ec-4fd0-a682-424613f615d4",
-                  "IsHidden": true,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": true,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "6977b087-9b93-4527-9d0f-24d0e8b7ce88",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "38e4a888-02f2-4b2f-8e74-87ca88c7ada4",
-                  "PreviousGroupId": "6977b087-9b93-4527-9d0f-24d0e8b7ce88",
-                  "IsHidden": true,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": true,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "38e4a888-02f2-4b2f-8e74-87ca88c7ada4",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "2806119c-9cda-4d09-8014-f0f5a05e45fb",
-                  "PreviousGroupId": "00000000-0000-0000-0000-000000000000",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": false,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": [
-                      "804f50fe-f3da-411b-bb2e-e5373936e029"
-                    ]
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "2806119c-9cda-4d09-8014-f0f5a05e45fb",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "5bda572c-3956-4860-91dd-a4a984b268af",
-                  "PreviousGroupId": "2806119c-9cda-4d09-8014-f0f5a05e45fb",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": false,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": [
-                      "d44a8df5-3fe9-4a1b-a5a0-e8aaa65820da"
-                    ]
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "5bda572c-3956-4860-91dd-a4a984b268af",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "93aafc3c-80cf-4f4b-a038-23b9c9fd45e5",
-                  "PreviousGroupId": "5bda572c-3956-4860-91dd-a4a984b268af",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": false,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": [
-                      "13a98dcd-c5ec-4fd0-a682-424613f615d4"
-                    ]
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "93aafc3c-80cf-4f4b-a038-23b9c9fd45e5",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "bc61466b-2554-46ed-9aa9-c9e32986a0b6",
-                  "PreviousGroupId": "93aafc3c-80cf-4f4b-a038-23b9c9fd45e5",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": false,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": []
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "bc61466b-2554-46ed-9aa9-c9e32986a0b6",
-                  "IsRequired": false
-                },
-                {
-                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
-                  "GroupId": "2bd6a352-e46c-4381-9345-f6ef6a17e0b3",
-                  "PreviousGroupId": "bc61466b-2554-46ed-9aa9-c9e32986a0b6",
-                  "IsHidden": false,
-                  "IsEnabled": true,
-                  "IsAttachmentsRemoveEnabled": false,
-                  "IsParentTaskGroup": false,
-                  "RelatedGroups": {
-                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
-                    "$values": [
-                      "38e4a888-02f2-4b2f-8e74-87ca88c7ada4"
-                    ]
-                  },
-                  "HasGroupPopulatingEvent": false,
-                  "NeedLoadFromParent": false,
-                  "Id": "2bd6a352-e46c-4381-9345-f6ef6a17e0b3",
-                  "IsRequired": false
-                }
-              ]
-            },
-            "Subject": null,
-            "ThreadSubject": null,
-            "TypeName": null,
-            "ModuleServerAssemblyName": null,
-            "TypeGuid": "50e39d87-4fc6-4847-8bad-20847b9ba020",
-            "CreatedEntitiesIds": {
-              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Int64, System.Private.CoreLib]], System.ObjectModel",
-              "$values": []
-            },
-            "DefaultViewForm": null,
-            "EmbeddedViewForm": null,
-            "Id": "SE_60",
-            "BlockTypeId": "d016139a-f237-4d19-b086-3950dfeeb47a",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
-            "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
-            "Title": "Рассмотрение исполнителем-адресатом",
-            "Description": null,
-            "ProcessStagesDisplayMode": null,
-            "PropertyExpressions": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
-              "$values": [
-                {
-                  "$type": "Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression",
-                  "PropertyName": "SidsOfPerformers",
-                  "PropertyId": "ef35d829-3db7-4f11-acb3-1b833fd49234",
-                  "Expression": {
-                    "$type": "Sungero.NoCode.Expression.UnionExpression, Sungero.NoCode.Expression",
-                    "Expressions": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.BaseExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                          "Tokens": {
-                            "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                            "$values": [
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
-                                "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                              },
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.MetadataPropertyToken, Sungero.NoCode.Expression",
-                                "Id": "30ff1aee-de08-4e86-9265-a28d8916a4f7",
-                                "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                              }
-                            ]
-                          },
-                          "Version": 3
-                        }
-                      ]
-                    },
-                    "Version": 0
-                  },
-                  "Version": 0
-                },
-                {
-                  "$type": "Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression",
-                  "PropertyName": "Subject",
-                  "PropertyId": "2e5159c1-1033-4fa9-aacf-51e656b797bb",
-                  "Expression": {
-                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                    "Tokens": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
-                          "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                        },
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
-                          "Name": "GetRouteSchemeLocalizedString",
-                          "ParentTypeId": "92491aa6-c4df-4f46-a807-ebdd337bda74",
-                          "Parameters": {
-                            "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                            "$values": [
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                "Name": "task",
-                                "Type": "Sungero.Workflow.ITask, Sungero.Workflow.Interfaces"
-                              },
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                "Expression": {
-                                  "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                                  "$values": [
-                                    {
-                                      "$type": "Sungero.NoCode.Expression.Tokens.ValueToken, Sungero.NoCode.Expression",
-                                      "Value": "Subject_SE_60",
-                                      "ValueType": "System.String, System.Private.CoreLib"
-                                    }
-                                  ]
-                                },
-                                "Name": "localizationStringId",
-                                "Type": "System.String, System.Private.CoreLib"
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
-                          "Name": "Format",
-                          "ParentTypeId": "04608308-d517-4988-93b4-4312c3ed0c4c",
-                          "Parameters": {
-                            "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                            "$values": [
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                "Name": "template",
-                                "Type": "System.String, System.Private.CoreLib"
-                              },
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParamsParameter, Sungero.NoCode.Expression",
-                                "Parameters": {
-                                  "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                                  "$values": [
-                                    {
-                                      "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                      "Expression": {
-                                        "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                                        "$values": [
-                                          {
-                                            "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
-                                            "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                                          },
-                                          {
-                                            "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
-                                            "Name": "GetDocumentReviewAssignmentDefaultSubject",
-                                            "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789",
-                                            "Parameters": {
-                                              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                                              "$values": [
-                                                {
-                                                  "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
-                                                  "Name": "task",
-                                                  "Type": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
-                                                }
-                                              ]
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      "Name": "Subject",
-                                      "Type": "System.Object, System.Private.CoreLib"
-                                    }
-                                  ]
-                                },
-                                "Name": "args",
-                                "Type": "System.Object[], System.Private.CoreLib"
-                              }
-                            ]
-                          }
-                        }
-                      ]
-                    },
-                    "Version": 3
-                  },
-                  "Version": 0
-                },
-                {
-                  "$type": "Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression",
-                  "PropertyName": "AbsoluteDeadline",
-                  "PropertyId": "c662748c-23dd-4e17-984e-decd4a5ed92b",
-                  "Expression": {
-                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                    "Tokens": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
-                          "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                        },
-                        {
-                          "$type": "Sungero.NoCode.Expression.Tokens.MetadataPropertyToken, Sungero.NoCode.Expression",
-                          "Id": "8578de21-5e1d-464a-9ac3-b1ee5479c55c",
-                          "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789"
-                        }
-                      ]
-                    },
-                    "Version": 3
-                  },
-                  "Version": 0
-                }
-              ]
-            },
-            "CustomTypeProperties": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "ParameterOperations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.ParameterOperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "Operations": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Operations.OperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
-              "$values": []
-            },
-            "TimeoutErrorsCount": 0
-          },
-          {
-            "$type": "Sungero.Workflow.ScriptBlock, Sungero.Workflow.Blocks",
-            "Id": "SE_64",
-            "BlockTypeId": "8b0f5a4f-55d8-4b84-8161-7365d6c0149e",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
-            "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
-            "Title": "Удаление проекта резолюции",
-            "Description": null,
-            "ProcessStagesDisplayMode": null,
-            "PropertyExpressions": {
-              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
-              "$values": [
-                {
-                  "$type": "Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression",
-                  "PropertyName": "ActualFromAddresseesGD",
-                  "PropertyId": "a5230eec-28a1-4f55-a586-1eaeaf67d697",
-                  "Expression": {
-                    "$type": "Sungero.NoCode.Expression.UnionExpression, Sungero.NoCode.Expression",
-                    "Expressions": {
-                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.BaseExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                      "$values": [
-                        {
-                          "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
-                          "Tokens": {
-                            "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
-                            "$values": [
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.ProcessParametersToken, Sungero.NoCode.Expression",
-                                "ProcessKindUuid": "1353d218-7fd0-4b2e-a217-112069a0333e"
-                              },
-                              {
-                                "$type": "Sungero.NoCode.Expression.Tokens.ProcessParameterToken, Sungero.NoCode.Expression",
-                                "Uuid": "d2544f15-640f-44e2-a3d0-18e30f7a9a06"
-                              }
-                            ]
-                          },
-                          "Version": 3
-                        }
-                      ]
-                    },
-                    "Version": 0
-                  },
-                  "Version": 0
-                }
-              ]
-            },
             "CustomTypeProperties": {
               "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
               "$values": []
@@ -7546,7 +6237,7 @@
             },
             "Id": "SE_11",
             "BlockTypeId": "19590712-d97f-48c8-98ae-d18a8dfddb7c",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Ожидание создания задания основному исполнителю",
             "Description": null,
@@ -7569,8 +6260,8 @@
             "$type": "Sungero.Workflow.TaskBlock, Sungero.Workflow.Blocks",
             "ProcessKind": null,
             "WaitForCompletion": false,
-            "IsSubtask": false,
-            "NeedsReview": true,
+            "IsSubtask": true,
+            "NeedsReview": false,
             "Importance": null,
             "SidsOfObservers": {
               "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
@@ -7685,11 +6376,145 @@
             "EmbeddedViewForm": null,
             "Id": "SE_65",
             "BlockTypeId": "752fdaa6-baec-4afd-a578-fc62a65c9cb8",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Отправка поручений соисполнителям",
             "Description": null,
             "ProcessStagesDisplayMode": null,
+            "PropertyExpressions": {
+              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
+              "$values": [
+                {
+                  "$type": "Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression",
+                  "PropertyName": "Subject",
+                  "PropertyId": "1dfaecf5-fda9-4e42-8f4e-82978fb5b966",
+                  "Expression": {
+                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Получить локализованную строку схемы маршрута(Subject_SE_65) → Формат(Задача → Тема поручения соисполнителю)",
+                    "Tokens": {
+                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                      "$values": [
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
+                          "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
+                        },
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
+                          "Name": "GetRouteSchemeLocalizedString",
+                          "ParentTypeId": "92491aa6-c4df-4f46-a807-ebdd337bda74",
+                          "Parameters": {
+                            "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                            "$values": [
+                              {
+                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
+                                "Name": "task",
+                                "Type": "Sungero.Workflow.ITask, Sungero.Workflow.Interfaces"
+                              },
+                              {
+                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
+                                "Expression": {
+                                  "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                                  "$values": [
+                                    {
+                                      "$type": "Sungero.NoCode.Expression.Tokens.ValueToken, Sungero.NoCode.Expression",
+                                      "Value": "Subject_SE_65",
+                                      "ValueType": "System.String, System.Private.CoreLib"
+                                    }
+                                  ]
+                                },
+                                "Name": "localizationStringId",
+                                "Type": "System.String, System.Private.CoreLib"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
+                          "Name": "Format",
+                          "ParentTypeId": "04608308-d517-4988-93b4-4312c3ed0c4c",
+                          "Parameters": {
+                            "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                            "$values": [
+                              {
+                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
+                                "Name": "template",
+                                "Type": "System.String, System.Private.CoreLib"
+                              },
+                              {
+                                "$type": "Sungero.NoCode.Expression.Tokens.FunctionParamsParameter, Sungero.NoCode.Expression",
+                                "Parameters": {
+                                  "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                                  "$values": [
+                                    {
+                                      "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
+                                      "Expression": {
+                                        "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                                        "$values": [
+                                          {
+                                            "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
+                                            "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
+                                          },
+                                          {
+                                            "$type": "Sungero.NoCode.Expression.Tokens.FunctionToken, Sungero.NoCode.Expression",
+                                            "Name": "GetCoAssigneeActionItemDefaultSubject",
+                                            "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789",
+                                            "Parameters": {
+                                              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseFunctionParameter, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                                              "$values": [
+                                                {
+                                                  "$type": "Sungero.NoCode.Expression.Tokens.FunctionParameter, Sungero.NoCode.Expression",
+                                                  "Name": "task",
+                                                  "Type": "Sungero.RecordManagement.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Name": "Subject",
+                                      "Type": "System.Object, System.Private.CoreLib"
+                                    }
+                                  ]
+                                },
+                                "Name": "args",
+                                "Type": "System.Object[], System.Private.CoreLib"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "Version": 3
+                  },
+                  "Version": 0
+                },
+                {
+                  "$type": "Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression",
+                  "PropertyName": "MaxDeadline",
+                  "PropertyId": "ee25087a-bf8a-4e2e-a212-5b5e43babda3",
+                  "Expression": {
+                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Срок",
+                    "Tokens": {
+                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                      "$values": [
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
+                          "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
+                        },
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.MetadataPropertyToken, Sungero.NoCode.Expression",
+                          "Id": "41571905-242e-4646-a28a-d8cbd4f6bc8a",
+                          "ParentTypeId": "c290b098-12c7-487d-bb38-73e2c98f9789"
+                        }
+                      ]
+                    },
+                    "Version": 3
+                  },
+                  "Version": 0
+                }
+              ]
+            },
             "CustomTypeProperties": {
               "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
               "$values": []
@@ -7713,6 +6538,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Виртуальный помощник готовит проект подчиненного поручения?",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -7761,6 +6587,7 @@
                   },
                   "RightExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "True",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -7781,7 +6608,7 @@
             "ResultVariableName": "DecisionSE_66Result",
             "Id": "SE_66",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "Вирт. помощник готовит проект поручения?",
             "Description": null,
@@ -7815,11 +6642,11 @@
             },
             "Id": "SE_67",
             "BlockTypeId": "e269a56b-81ee-452f-a096-7e095fad27d1",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": null,
             "Description": null,
-            "ProcessStagesDisplayMode": 0,
+            "ProcessStagesDisplayMode": "Show",
             "CustomTypeProperties": {
               "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
               "$values": []
@@ -7838,11 +6665,11 @@
             "$type": "Sungero.Workflow.ScriptBlock, Sungero.Workflow.Blocks",
             "Id": "SE_69",
             "BlockTypeId": "e310ad3b-9e37-45a1-a663-9037bb0269d3",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": null,
             "Description": null,
-            "ProcessStagesDisplayMode": 1,
+            "ProcessStagesDisplayMode": "Hide",
             "CustomTypeProperties": {
               "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
               "$values": []
@@ -7866,6 +6693,7 @@
                   "$type": "Sungero.NoCode.Expression.ConditionExpression, Sungero.NoCode.Expression",
                   "LeftExpression": {
                     "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача → Исполнитель → Ответственный за подготовку резолюции",
                     "Tokens": {
                       "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
                       "$values": [
@@ -7939,11 +6767,175 @@
             "ResultVariableName": "DecisionSE_70Result",
             "Id": "SE_70",
             "BlockTypeId": "eae8df1d-534f-4a06-b47c-466005dae4df",
-            "CreatedInTaskGuid": "7274a71a-9d64-4618-bacf-b886b295fb48",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
             "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
             "Title": "У исполнителя есть помощник?",
             "Description": null,
             "ProcessStagesDisplayMode": null,
+            "CustomTypeProperties": {
+              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
+              "$values": []
+            },
+            "ParameterOperations": {
+              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.ParameterOperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
+              "$values": []
+            },
+            "Operations": {
+              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.Operations.OperationBase, Sungero.Workflow.Blocks]], System.Private.CoreLib",
+              "$values": []
+            },
+            "TimeoutErrorsCount": 0
+          },
+          {
+            "$type": "Sungero.Workflow.TaskBlock, Sungero.Workflow.Blocks",
+            "ProcessKind": null,
+            "WaitForCompletion": true,
+            "IsSubtask": true,
+            "NeedsReview": false,
+            "Importance": null,
+            "SidsOfObservers": {
+              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
+              "$values": []
+            },
+            "Text": null,
+            "Author": "00000000-0000-0000-0000-000000000000",
+            "GroupsAttachmentsRights": {
+              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[Sungero.Workflow.GroupAttachmentsRights, Sungero.Workflow.Blocks]], System.ObjectModel",
+              "$values": []
+            },
+            "AttachmentGroupsSettings": {
+              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces]], System.ObjectModel",
+              "$values": [
+                {
+                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
+                  "GroupId": "b6cb5de4-e47e-440d-b9bd-87027e32c4e5",
+                  "PreviousGroupId": "00000000-0000-0000-0000-000000000000",
+                  "IsHidden": false,
+                  "IsEnabled": true,
+                  "IsAttachmentsRemoveEnabled": false,
+                  "IsParentTaskGroup": false,
+                  "RelatedGroups": {
+                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
+                    "$values": []
+                  },
+                  "HasGroupPopulatingEvent": false,
+                  "NeedLoadFromParent": false,
+                  "Id": "b6cb5de4-e47e-440d-b9bd-87027e32c4e5",
+                  "IsRequired": false
+                },
+                {
+                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
+                  "GroupId": "95143723-f729-46c3-a0db-f4848bd1899f",
+                  "PreviousGroupId": "b6cb5de4-e47e-440d-b9bd-87027e32c4e5",
+                  "IsHidden": false,
+                  "IsEnabled": true,
+                  "IsAttachmentsRemoveEnabled": true,
+                  "IsParentTaskGroup": false,
+                  "RelatedGroups": {
+                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
+                    "$values": []
+                  },
+                  "HasGroupPopulatingEvent": false,
+                  "NeedLoadFromParent": false,
+                  "Id": "95143723-f729-46c3-a0db-f4848bd1899f",
+                  "IsRequired": false
+                },
+                {
+                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
+                  "GroupId": "5577cec9-7abc-4023-844c-9d4a833701e6",
+                  "PreviousGroupId": "95143723-f729-46c3-a0db-f4848bd1899f",
+                  "IsHidden": false,
+                  "IsEnabled": true,
+                  "IsAttachmentsRemoveEnabled": false,
+                  "IsParentTaskGroup": false,
+                  "RelatedGroups": {
+                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
+                    "$values": []
+                  },
+                  "HasGroupPopulatingEvent": false,
+                  "NeedLoadFromParent": false,
+                  "Id": "5577cec9-7abc-4023-844c-9d4a833701e6",
+                  "IsRequired": false
+                },
+                {
+                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
+                  "GroupId": "29de4f09-7d9c-4215-b6e3-cad216a25264",
+                  "PreviousGroupId": "5577cec9-7abc-4023-844c-9d4a833701e6",
+                  "IsHidden": false,
+                  "IsEnabled": true,
+                  "IsAttachmentsRemoveEnabled": false,
+                  "IsParentTaskGroup": false,
+                  "RelatedGroups": {
+                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
+                    "$values": []
+                  },
+                  "HasGroupPopulatingEvent": false,
+                  "NeedLoadFromParent": false,
+                  "Id": "29de4f09-7d9c-4215-b6e3-cad216a25264",
+                  "IsRequired": false
+                },
+                {
+                  "$type": "Sungero.Workflow.AttachmentGroupSettings, Sungero.Workflow.Interfaces",
+                  "GroupId": "bacb1deb-4441-4e75-85e0-0c9e898b04eb",
+                  "PreviousGroupId": "29de4f09-7d9c-4215-b6e3-cad216a25264",
+                  "IsHidden": false,
+                  "IsEnabled": true,
+                  "IsAttachmentsRemoveEnabled": false,
+                  "IsParentTaskGroup": false,
+                  "RelatedGroups": {
+                    "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Guid, System.Private.CoreLib]], System.ObjectModel",
+                    "$values": []
+                  },
+                  "HasGroupPopulatingEvent": false,
+                  "NeedLoadFromParent": false,
+                  "Id": "bacb1deb-4441-4e75-85e0-0c9e898b04eb",
+                  "IsRequired": false
+                }
+              ]
+            },
+            "Subject": null,
+            "ThreadSubject": null,
+            "TypeName": null,
+            "ModuleServerAssemblyName": null,
+            "TypeGuid": "6612c40d-21b4-4141-9365-53bad0270059",
+            "CreatedEntitiesIds": {
+              "$type": "System.Collections.ObjectModel.ObservableCollection`1[[System.Int64, System.Private.CoreLib]], System.ObjectModel",
+              "$values": []
+            },
+            "DefaultViewForm": null,
+            "EmbeddedViewForm": null,
+            "Id": "SE_74",
+            "BlockTypeId": "9168fea1-2603-4bae-8a2e-e38b9e02b67b",
+            "CreatedInTaskGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
+            "VersionId": "1353d218-7fd0-4b2e-a217-112069a0333e",
+            "Title": null,
+            "Description": null,
+            "ProcessStagesDisplayMode": "Show",
+            "PropertyExpressions": {
+              "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression]], System.Private.CoreLib",
+              "$values": [
+                {
+                  "$type": "Sungero.NoCode.Expression.PropertyExpression, Sungero.NoCode.Expression",
+                  "PropertyName": "ParentActionItemTask",
+                  "PropertyId": "b4bf0c79-bb27-47dd-93bf-bb4f45c65953",
+                  "Expression": {
+                    "$type": "Sungero.NoCode.Expression.SimpleExpression, Sungero.NoCode.Expression",
+                    "Description": "Задача",
+                    "Tokens": {
+                      "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.NoCode.Expression.Tokens.BaseToken, Sungero.NoCode.Expression]], System.Private.CoreLib",
+                      "$values": [
+                        {
+                          "$type": "Sungero.NoCode.Expression.Tokens.EntityTypeToken, Sungero.NoCode.Expression",
+                          "Id": "c290b098-12c7-487d-bb38-73e2c98f9789"
+                        }
+                      ]
+                    },
+                    "Version": 3
+                  },
+                  "Version": 0
+                }
+              ]
+            },
             "CustomTypeProperties": {
               "$type": "System.Collections.ObjectModel.Collection`1[[Sungero.Workflow.CustomTypeProperty, Sungero.Workflow.Blocks]], System.Private.CoreLib",
               "$values": []
@@ -8231,79 +7223,9 @@
           },
           {
             "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 125,
-            "Source": "SE_59",
-            "Target": "SE_56",
-            "Value": "False"
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 126,
-            "Source": "SE_59",
-            "Target": "SE_60",
-            "Value": "True"
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 127,
-            "Source": "SE_60",
-            "Target": "SE_55",
-            "Value": "DraftResRework"
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 120,
-            "Source": "SE_55",
-            "Target": "SE_56",
-            "Value": ""
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 131,
-            "Source": "SE_61",
-            "Target": "SE_5",
-            "Value": "False"
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
             "Id": 133,
             "Source": "SE_1",
             "Target": "SE_62",
-            "Value": null
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 134,
-            "Source": "SE_56",
-            "Target": "SE_62",
-            "Value": null
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 135,
-            "Source": "SE_62",
-            "Target": "SE_61",
-            "Value": null
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 124,
-            "Source": "SE_55",
-            "Target": "SE_59",
-            "Value": "SendForReview"
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 128,
-            "Source": "SE_60",
-            "Target": "SE_64",
-            "Value": ""
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 137,
-            "Source": "SE_64",
-            "Target": "SE_56",
             "Value": null
           },
           {
@@ -8378,13 +7300,6 @@
           },
           {
             "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 151,
-            "Source": "SE_54",
-            "Target": "SE_55",
-            "Value": null
-          },
-          {
-            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
             "Id": 155,
             "Source": "SE_6",
             "Target": "SE_30",
@@ -8392,21 +7307,28 @@
           },
           {
             "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 156,
-            "Source": "SE_60",
-            "Target": "SE_56",
-            "Value": "DraftResApprove"
+            "Id": 158,
+            "Source": "SE_54",
+            "Target": "SE_74",
+            "Value": null
           },
           {
             "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
-            "Id": 157,
-            "Source": "SE_61",
-            "Target": "SE_30",
-            "Value": "True"
+            "Id": 159,
+            "Source": "SE_74",
+            "Target": "SE_62",
+            "Value": null
+          },
+          {
+            "$type": "Sungero.Workflow.Edge, Sungero.Workflow.Blocks",
+            "Id": 160,
+            "Source": "SE_62",
+            "Target": "SE_5",
+            "Value": null
           }
         ]
       },
-      "MaxBlockId": 73
+      "MaxBlockId": 74
     }
   },
   "Operations": {

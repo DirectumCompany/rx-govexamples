@@ -81,6 +81,19 @@
   ],
   "Blocks": [
     {
+      "$type": "Sungero.Metadata.ScriptBlockMetadata, Sungero.Workflow.Shared",
+      "NameGuid": "e310ad3b-9e37-45a1-a663-9037bb0269d3",
+      "Name": "PrepareDraftActionItemBlock",
+      "HandledEvents": [
+        "PrepareDraftActionItemBlockExecute"
+      ],
+      "IsAncestorMetadata": true,
+      "Overridden": [
+        "HandledEvents"
+      ],
+      "ProcessStagesDisplayMode": "Hide"
+    },
+    {
       "$type": "Sungero.Metadata.AssignmentBlockMetadata, Sungero.Workflow.Shared",
       "NameGuid": "78f5cfbb-ac33-4781-ad76-92398ce0521d",
       "Name": "AcceptWorkBySupervisorBlock",
@@ -101,7 +114,6 @@
       "EntityType": "d238ef51-607e-46a5-b86a-ede4482f7f19",
       "HandledEvents": [
         "ExecuteActionItemBlockStartAssignment",
-        "ExecuteActionItemBlockEnd",
         "ExecuteActionItemBlockCompleteAssignment"
       ],
       "IsAncestorMetadata": true,
@@ -111,38 +123,6 @@
         "IsGenerated"
       ],
       "ProcessStagesDisplayMode": "Show"
-    },
-    {
-      "$type": "Sungero.Metadata.AssignmentBlockMetadata, Sungero.Workflow.Shared",
-      "NameGuid": "28e7cdc6-a9a9-423b-84ff-f27d006ac548",
-      "Name": "PrepareDraftActionItemAssignmentGD",
-      "EntityType": "ab2c30c0-072f-4595-ac10-312f59223cda",
-      "HandledEvents": [
-        "PrepareDraftActionItemAssignmentGDStart",
-        "PrepareDraftActionItemAssignmentGDStartAssignment",
-        "PrepareDraftActionItemAssignmentGDCompleteAssignment",
-        "PrepareDraftActionItemAssignmentGDEnd"
-      ],
-      "ProcessStagesDisplayMode": "Show"
-    },
-    {
-      "$type": "Sungero.Metadata.ScriptBlockMetadata, Sungero.Workflow.Shared",
-      "NameGuid": "8b0f5a4f-55d8-4b84-8161-7365d6c0149e",
-      "Name": "DeleteDraftResolutionsBlockGD",
-      "HandledEvents": [
-        "DeleteDraftResolutionsBlockGDExecute"
-      ],
-      "ProcessStagesDisplayMode": "Hide",
-      "Properties": [
-        {
-          "$type": "Sungero.Metadata.NavigationBlockPropertyMetadata, Sungero.Metadata",
-          "NameGuid": "a5230eec-28a1-4f55-a586-1eaeaf67d697",
-          "Name": "ActualFromAddresseesGD",
-          "EntityGuid": "b7905516-2be5-4931-961c-cb38d5677565",
-          "IsCollection": true,
-          "PreviousPropertyGuid": "5dc92a72-3a65-4872-bc04-0aa7ec353b05"
-        }
-      ]
     }
   ],
   "CanBeNavigationPropertyType": true,
@@ -474,17 +454,6 @@
           "RowNumber": 9,
           "RowSpan": 1,
           "Settings": []
-        },
-        {
-          "$type": "Sungero.Metadata.ControlMetadata, Sungero.Metadata",
-          "NameGuid": "c1a60cc8-27c8-4277-870b-59b5ae30a806",
-          "Name": "AssignmentClassificationGDGD",
-          "ColumnNumber": 0,
-          "ColumnSpan": 1,
-          "ParentGuid": "ae98972b-4d86-49b4-b20b-0e940962659b",
-          "RowNumber": 6,
-          "RowSpan": 1,
-          "Settings": []
         }
       ],
       "IsAncestorMetadata": true,
@@ -500,7 +469,8 @@
   "HandledEvents": [
     "RefreshClient",
     "BeforeStartServer",
-    "CreatingFromServer"
+    "CreatingFromServer",
+    "BeforeAbortServer"
   ],
   "IconResourcesKeys": [],
   "IsVisibleThreadText": true,
@@ -582,6 +552,7 @@
       "Name": "DraftActionItemGD",
       "CanBeSearch": false,
       "Code": "DrftActionItem",
+      "ComputedType": "External",
       "EntityGuid": "c290b098-12c7-487d-bb38-73e2c98f9789",
       "FlatListInStandaloneLookup": true,
       "IsEnabled": false,
@@ -589,20 +560,31 @@
       "IsVisibility": false,
       "ListDataBinderTypeName": "Sungero.Presentation.CommonDataBinders.DropDownEditorToNavigationBinder",
       "PreviousPropertyGuid": "15466ee9-48e9-414f-b6e4-7d70c225c582"
-    },
-    {
-      "$type": "Sungero.Metadata.BooleanPropertyMetadata, Sungero.Metadata",
-      "NameGuid": "ef6c6222-ca60-48bf-853b-82a35e5f3607",
-      "Name": "WasCorrectionsGD",
-      "CanBeSearch": false,
-      "Code": "WasCorrections",
-      "IsShowedInList": false,
-      "IsVisibility": false,
-      "ListDataBinderTypeName": "Sungero.Presentation.CommonDataBinders.BooleanEditorToBooleanBinder",
-      "PreviousPropertyGuid": "fe5465e9-2f3c-4026-8ce7-d26dffa70c81"
     }
   ],
   "PublicFunctions": [
+    {
+      "Name": "CheckActualityLettersForExecution",
+      "Parameters": [
+        {
+          "Name": "actionItemExecutionTask",
+          "ParameterType": "global::GD.MainSolution.IActionItemExecutionTask",
+          "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "resolution",
+          "ParameterType": "global::GD.MainSolution.IActionItemExecutionTask",
+          "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "eventArgs",
+          "ParameterType": "Sungero.Domain.Client.ExecuteActionArgs"
+        }
+      ],
+      "Placement": "Client",
+      "ReturnType": "global::GD.GovernmentSolution.Structures.RecordManagement.DocumentReviewTask.ICoverDocuments",
+      "ReturnTypeFullName": "GD.GovernmentSolution.Structures.RecordManagement.DocumentReviewTask.ICoverDocuments"
+    },
     {
       "Name": "CheckDeadlineInResolution",
       "IsRemote": true,
@@ -618,21 +600,78 @@
       "ReturnTypeFullName": "System.String"
     },
     {
-      "Name": "SetCompletedByInParentAssignment",
-      "IsRemote": true,
+      "Name": "CreateCoverLetterForExecution",
       "Parameters": [
         {
           "Name": "actionItemExecutionTask",
           "ParameterType": "global::GD.MainSolution.IActionItemExecutionTask",
           "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "actionItemExecution",
+          "ParameterType": "global::GD.MainSolution.IActionItemExecutionTask",
+          "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "eventArgs",
+          "ParameterType": "Sungero.Domain.Client.ExecuteActionArgs"
+        },
+        {
+          "Name": "template",
+          "ParameterType": "global::Sungero.Docflow.IDocumentTemplate",
+          "ParameterTypeFullName": "Sungero.Docflow.IDocumentTemplate, Sungero.Domain.Interfaces"
+        }
+      ],
+      "Placement": "Client",
+      "ReturnType": "global::GD.CitizenRequests.IOutgoingRequestLetter",
+      "ReturnTypeFullName": "GD.CitizenRequests.IOutgoingRequestLetter, Sungero.Domain.Interfaces"
+    },
+    {
+      "Name": "CreateTransferNotificationForExecution",
+      "Parameters": [
+        {
+          "Name": "actionItemExecutionTask",
+          "ParameterType": "global::GD.MainSolution.IActionItemExecutionTask",
+          "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "actionItemExecution",
+          "ParameterType": "global::GD.MainSolution.IActionItemExecutionTask",
+          "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "eventArgs",
+          "ParameterType": "Sungero.Domain.Client.ExecuteActionArgs"
+        },
+        {
+          "Name": "template",
+          "ParameterType": "global::Sungero.Docflow.IDocumentTemplate",
+          "ParameterTypeFullName": "Sungero.Docflow.IDocumentTemplate, Sungero.Domain.Interfaces"
+        }
+      ],
+      "Placement": "Client",
+      "ReturnType": "global::GD.CitizenRequests.IOutgoingRequestLetter",
+      "ReturnTypeFullName": "GD.CitizenRequests.IOutgoingRequestLetter, Sungero.Domain.Interfaces"
+    },
+    {
+      "Name": "GetActionItemExecutionSubjectGD",
+      "Parameters": [
+        {
+          "Name": "task",
+          "ParameterType": "global::GD.MainSolution.IActionItemExecutionTask",
+          "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "beginningSubject",
+          "ParameterType": "CommonLibrary.LocalizedString"
         }
       ],
       "Placement": "Shared",
-      "ReturnType": "void",
-      "ReturnTypeFullName": "System.Void"
+      "ReturnType": "global::System.String",
+      "ReturnTypeFullName": "System.String"
     },
     {
-      "Name": "StartActionItemsFromDraft",
+      "Name": "GetActiveActionItemExecutionAssignment",
       "IsRemote": true,
       "Parameters": [
         {
@@ -641,9 +680,37 @@
           "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
         },
         {
-          "Name": "parentAssignment",
-          "ParameterType": "global::Sungero.Workflow.IAssignment",
-          "ParameterTypeFullName": "Sungero.Workflow.IAssignment, Sungero.Workflow.Interfaces"
+          "Name": "performer",
+          "ParameterType": "global::Sungero.CoreEntities.IUser",
+          "ParameterTypeFullName": "Sungero.CoreEntities.IUser, Sungero.Domain.Shared"
+        }
+      ],
+      "Placement": "Shared",
+      "ReturnType": "global::GD.MainSolution.IActionItemExecutionAssignment",
+      "ReturnTypeFullName": "GD.MainSolution.IActionItemExecutionAssignment, Sungero.Domain.Interfaces"
+    },
+    {
+      "Name": "GetSubActionItemExecutions",
+      "IsRemote": true,
+      "Parameters": [
+        {
+          "Name": "entity",
+          "ParameterType": "global::GD.MainSolution.IActionItemExecutionAssignment",
+          "ParameterTypeFullName": "GD.MainSolution.IActionItemExecutionAssignment, Sungero.Domain.Interfaces"
+        }
+      ],
+      "Placement": "Shared",
+      "ReturnType": "global::System.Collections.Generic.List<global::GD.MainSolution.IActionItemExecutionTask>",
+      "ReturnTypeFullName": "System.Collections.Generic.List`1[[GD.MainSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces]]"
+    },
+    {
+      "Name": "StartActionItemsFromDraft",
+      "IsRemote": true,
+      "Parameters": [
+        {
+          "Name": "draftResolution",
+          "ParameterType": "global::Sungero.RecordManagement.IActionItemExecutionTask",
+          "ParameterTypeFullName": "Sungero.RecordManagement.IActionItemExecutionTask, Sungero.Domain.Interfaces"
         }
       ],
       "Placement": "Shared",
@@ -674,12 +741,9 @@
     "PrepareDraftActionItem",
     "PerformerDeadlineLessThenTodayCorrectIt",
     "CoexecutorDeadlineLessThenTodayCorrectIt",
-    "PrepareDraftActionItemAssignmentDefaultSubject",
     "DocumentReviewAssignmentDefaultSubject",
-    "PrepareDraftOrder",
     "ReviewDraftActionItem",
     "AssistantPreparesActionItem",
-    "FinalizeDraftOrderActionItem",
     "DraftOrderIsBlocked"
   ],
   "RibbonCardMetadata": {

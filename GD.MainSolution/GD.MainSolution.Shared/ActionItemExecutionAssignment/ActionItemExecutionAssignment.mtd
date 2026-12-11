@@ -48,28 +48,16 @@
   ],
   "Properties": [
     {
-      "$type": "Sungero.Metadata.EnumPropertyMetadata, Sungero.Metadata",
-      "NameGuid": "164c554c-2538-4aac-96ed-772dd75032e7",
-      "Name": "AssignmentStatusGD",
-      "Code": "AssigntStatus",
-      "DirectValues": [
-        {
-          "NameGuid": "fee3bc57-1250-4fed-9d38-876ce32bf83a",
-          "Name": "InWorkGD",
-          "Code": "InWorkGD"
-        },
-        {
-          "NameGuid": "3b0f8132-53d1-4de2-b355-39388c406e60",
-          "Name": "PrepareDraftGD",
-          "Code": "PrepareDraftGD"
-        },
-        {
-          "NameGuid": "89ff412c-3d74-4971-b878-4877db9f2d0d",
-          "Name": "ReviewDraftGD",
-          "Code": "ReviewDraftGD"
-        }
-      ],
-      "ListDataBinderTypeName": "Sungero.Presentation.CommonDataBinders.DropDownEditorToEnumerationBinder",
+      "$type": "Sungero.Metadata.BooleanPropertyMetadata, Sungero.Metadata",
+      "NameGuid": "56f64eae-dc31-452f-9272-26fffb75537d",
+      "Name": "HideAssignmentGD",
+      "CanBeSearch": false,
+      "Code": "HideAssignment",
+      "ComputedType": "External",
+      "IsEnabled": false,
+      "IsShowedInList": false,
+      "IsVisibility": false,
+      "ListDataBinderTypeName": "Sungero.Presentation.CommonDataBinders.BooleanEditorToBooleanBinder",
       "PreviousPropertyGuid": "60d956d7-7e35-480e-b22c-ae4794589fb5"
     }
   ],

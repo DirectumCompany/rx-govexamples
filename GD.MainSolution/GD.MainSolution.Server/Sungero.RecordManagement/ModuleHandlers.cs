@@ -15,8 +15,7 @@ namespace GD.MainSolution.Module.RecordManagement.Server
       
       if (_filter?.ShowAssistantAssignmentGD == false)
         result = result.Where(a => Sungero.RecordManagement.ActionItemExecutionAssignments.Is(a) &&
-                              (MainSolution.ActionItemExecutionAssignments.As(a).AssignmentStatusGD == null ||
-                               MainSolution.ActionItemExecutionAssignments.As(a).AssignmentStatusGD == GD.MainSolution.ActionItemExecutionAssignment.AssignmentStatusGD.InWorkGD)||
+                              (MainSolution.ActionItemExecutionAssignments.As(a).HideAssignmentGD != true)||
                               !Sungero.RecordManagement.ActionItemExecutionAssignments.Is(a));
       
       return result;

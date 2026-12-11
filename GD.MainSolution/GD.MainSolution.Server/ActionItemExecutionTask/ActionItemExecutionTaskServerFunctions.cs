@@ -10,32 +10,6 @@ namespace GD.MainSolution.Server
 {
   partial class ActionItemExecutionTaskFunctions
   {
-    
-    /// <summary>
-    /// После выполнения ведущего задания на исполнение поручения заполнить в нем свойство "Выполнил" исполнителем задания.
-    /// </summary>
-    [Public, Remote]
-    public override void SetCompletedByInParentAssignment()
-    {
-      var assignment = Sungero.RecordManagement.PublicFunctions.ActionItemExecutionTask.GetParentAssignment(_obj);
-      if (assignment != null)
-      {
-        var currentUser = Users.Current;
-        var performer = assignment.Performer;
-        if (assignment.Status == Sungero.Workflow.Assignment.Status.Completed &&
-            currentUser != null && currentUser.IsSystem == true && Equals(currentUser, assignment.CompletedBy))
-        {
-          Logger.DebugFormat("ActionItemExecutionAssignment(ID={0}) performer: {1}(ID={2}).", assignment.Id, performer.DisplayValue, performer.Id);
-          Logger.DebugFormat("ActionItemExecutionAssignment(ID={0}) completed by {1}(ID={2}). Set CompletedBy to {3}(ID={4}).",
-                             assignment.Id,
-                             currentUser.DisplayValue, currentUser.Id,
-                             performer.DisplayValue, performer.Id);
-          assignment.CompletedBy = performer;
-          assignment.Save();
-        }
-      }
-    }
-    
     /// <summary>
     /// Проверить возможность изменения поручения перед показом диалога корректировки.
     /// </summary>
@@ -57,36 +31,6 @@ namespace GD.MainSolution.Server
         }
       }
       return checkResult;
-    }
-    
-    /// <summary>
-    /// Выдать права на сопроводительные документы.
-    /// </summary>
-    /// <param name="assignees">Исполнители.</param>
-    public virtual void GrantAccessRightsOnCoverDocument(List<IRecipient> assignees)
-    {
-      var coverDocuments = _obj.CoverDocumentsGroup.OfficialDocuments;
-      if (coverDocuments.Any())
-      {
-        foreach (var assignee in assignees)
-        {
-          foreach (var document in coverDocuments)
-          {
-            Sungero.Docflow.PublicFunctions.Module.GrantAccessRightsOnEntity(document, assignee, DefaultAccessRightsTypes.Change);
-          }
-        }
-      }
-    }
-    /// <summary>
-    /// Получить тему по умолчанию для задания "Подготовка проекта поручения".
-    /// </summary>
-    /// <param name="task">Задача на исполнение поручения.</param>
-    /// <returns>Тема для задания "Подготовка проекта поручения".</returns>
-    [ExpressionElement("PrepareDraftActionItemAssignmentDefaultSubject", "")]
-    public static string GetPrepareDraftActionItemAssignmentDefaultSubject(IActionItemExecutionTask task)
-    {
-      var subject = task.DraftActionItemGD != null ? ActionItemExecutionTasks.Resources.FinalizeDraftOrderActionItem : ActionItemExecutionTasks.Resources.PrepareDraftOrder;
-      return Sungero.RecordManagement.Shared.ActionItemExecutionTaskFunctions.GetActionItemExecutionSubject(task, subject);
     }
     
     /// <summary>
@@ -141,7 +85,7 @@ namespace GD.MainSolution.Server
     /// </summary>
     /// <param name="entity"> Поручение, для которого требуется получить незавершенные.</param>
     /// <returns>Список незавершенных подчиненных поручений.</returns>
-    [Remote(IsPure = true)]
+    [Public, Remote(IsPure = true)]
     public static List<IActionItemExecutionTask> GetSubActionItemExecutions(IActionItemExecutionAssignment entity)
     {
       // TODO Котегов: есть бага платформы 19850.
@@ -192,90 +136,48 @@ namespace GD.MainSolution.Server
       if (GD.MainSolution.ActionItemExecutionAssignments.Is(assignment))
       {
         _obj.DraftActionItemGD = null;
-        _obj.WasCorrectionsGD = true;
         _obj.Save();
         
-        // Найти все задания на подготовку проекта резолюции и удалить из областей вложений проект резолюции.
-        var allPrepareDraft = PrepareDraftActionItemAssignments.GetAll(x => Equals(x.Task, assignment.Task));
-        
-        foreach (IPrepareDraftActionItemAssignment prepareDraft in allPrepareDraft)
+        // Найти задачи на подготовку проекта резолюции и удалить из областей вложений проект резолюции.
+        var allPrepareDraft = GD.MainEDMS.PrepareDraftActionItemTasks.GetAll(x => Equals(x.ParentActionItemTask, assignment.Task));
+        foreach (var prepareDraftTask in allPrepareDraft)
         {
-          prepareDraft.DraftActionItemGroup.ActionItemExecutionTasks.Clear();
-          prepareDraft.Save();
+          prepareDraftTask.DraftActionItemGroup.ActionItemExecutionTasks.Clear();
+          prepareDraftTask.Save();
         }
         
-        // Найти все задания на рассмотрение проекта резолюции и удалить из областей вложений проект резолюции.
-        var allReviewDraft = DocumentReviewAssignments.GetAll(x => Equals(x.Task, assignment.Task));
-        foreach (IDocumentReviewAssignment reviewDraft in allReviewDraft)
+        var assistant = GetSecretary(Sungero.Company.Employees.As(performer));
+        var activePrepareDraftTask = allPrepareDraft.FirstOrDefault(x => x.Status == Sungero.Workflow.Task.Status.InProcess);
+        if (activePrepareDraftTask != null)
         {
-          reviewDraft.ResolutionGroup.ActionItemExecutionTasks.Clear();
-          reviewDraft.Save();
+          activePrepareDraftTask.Abort();
+          if (assistant != null)
+          {
+            activePrepareDraftTask.Restart();
+            activePrepareDraftTask.Start();
+          }
         }
-        
-        // Прекратить задаине старому исполнителю.
-        if (!Locks.GetLockInfo(assignment).IsLocked)
-          assignment.Abort();
-      }
-      else
-      {
-        if (deadline != null)
-          assignment.Forward(performer, deadline);
-        else
-          assignment.Forward(performer);
-        
-        if (!Locks.GetLockInfo(assignment).IsLocked)
-          assignment.Abort();
-      }
-    }
-    
-    /// <summary>
-    /// Выдать права на вложения поручения.
-    /// </summary>
-    /// <param name="attachmentGroup"> Группа вложения.</param>
-    /// <param name="needGrantAccessRightsToPerformer"> Нужно ли выдать права исполнителю.</param>
-    public virtual void GrantRightsToAttachmentsGD(List<Sungero.Domain.Shared.IEntity> attachmentGroup, bool needGrantRightToPerformer)
-    {
-      GrantAccessRightsToAttachments(attachmentGroup, needGrantRightToPerformer);
-    }
-    
-    /// <summary>
-    /// Выдать права на вложения поручения.
-    /// </summary>
-    /// <param name="employee">Работник, которому необходимо выдать права на вложения.</param>
-    public virtual void GrantRightsToAttachments(Sungero.Company.IEmployee employee)
-    {
-      foreach (var item in _obj.AddendaGroup.All.Where(x => Sungero.Content.ElectronicDocuments.Is(x)))
-      {
-        var accessRights = item.AccessRights;
-        if (employee != null && !accessRights.IsGrantedDirectly(DefaultAccessRightsTypes.Read, employee))
+        else if (assistant != null)
         {
-          accessRights.Grant(employee, DefaultAccessRightsTypes.Read);
-          accessRights.Save();
+          var newPrepareDraftTask = GD.MainEDMS.PrepareDraftActionItemTasks.CreateAsSubtask(_obj);
+          newPrepareDraftTask.ParentActionItemTask = _obj;
+          newPrepareDraftTask.Start();
         }
       }
       
-      foreach (var item in _obj.OtherGroup.All.Where(x => Sungero.Content.ElectronicDocuments.Is(x)))
-      {
-        var accessRights = item.AccessRights;
-        if (employee != null && !accessRights.IsGrantedDirectly(DefaultAccessRightsTypes.Read, employee))
-        {
-          accessRights.Grant(employee, DefaultAccessRightsTypes.Read);
-          accessRights.Save();
-        }
-      }
+      if (deadline != null)
+        assignment.Forward(performer, deadline);
+      else
+        assignment.Forward(performer);
     }
     
     /// <summary>
     /// Отправить проект резолюции на исполнение.
     /// </summary>
-    /// <param name="parentAssignment">Задание на рассмотрение.</param>
+    /// <param name="draftResolution">Проект резолюции.</param>
     [Remote, Public]
-    public void StartActionItemsFromDraft(Sungero.Workflow.IAssignment parentAssignment)
+    public static void StartActionItemsFromDraft(Sungero.RecordManagement.IActionItemExecutionTask draftResolution)
     {
-      var draftResolution = _obj.DraftActionItemGD;
-      if (draftResolution == null && PrepareDraftActionItemAssignments.Is(parentAssignment))
-        draftResolution = PrepareDraftActionItemAssignments.As(parentAssignment).DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault();
-      
       if (draftResolution == null || draftResolution.Status != Sungero.Workflow.Task.Status.Draft)
         return;
       
@@ -304,6 +206,29 @@ namespace GD.MainSolution.Server
     public static Sungero.Company.IEmployee GetSecretary(Sungero.Company.IEmployee manager)
     {
       return Sungero.Company.PublicFunctions.Employee.GetManagerAssistantsWhoPrepareDraftResolution(manager).Select(m => m.Assistant).FirstOrDefault();
+    }
+    
+    /// <summary>
+    /// Прекратить задачи на подготовку проекта поручения, которые находятся в работе.
+    /// </summary>
+    public virtual void AbortPrepareActionItemTasks()
+    {
+      var prepareDraftActionItemTasks = GD.MainEDMS.PrepareDraftActionItemTasks.GetAll(x => Equals(x.ParentActionItemTask, _obj) && x.Status == GD.MainEDMS.PrepareDraftActionItemTask.Status.InProcess);
+      foreach (var task in prepareDraftActionItemTasks)
+        task.Abort();
+    }
+    
+    /// <summary>
+    /// Получить задание на исполнение поручения, находящееся в работе.
+    /// </summary>
+    /// <param name="performer">Исполнитель поручения.</param>
+    /// <returns>Задание на исполнение поручения.</returns>
+    [Public, Remote(IsPure = true)]
+    public virtual IActionItemExecutionAssignment GetActiveActionItemExecutionAssignment(IUser performer)
+    {
+      return GD.MainSolution.ActionItemExecutionAssignments.GetAll().FirstOrDefault(j => Equals(j.Task, _obj) &&
+                                                                                    j.Status == Sungero.Workflow.AssignmentBase.Status.InProcess &&
+                                                                                    Equals(j.Performer, performer));
     }
   }
 }
