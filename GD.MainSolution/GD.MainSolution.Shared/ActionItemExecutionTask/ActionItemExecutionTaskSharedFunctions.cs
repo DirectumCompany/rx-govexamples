@@ -42,6 +42,7 @@ namespace GD.MainSolution.Shared
       }
     }
     
+    [Public]
     public static string GetActionItemExecutionSubjectGD(IActionItemExecutionTask task, CommonLibrary.LocalizedString beginningSubject)
     {
       var subject = GetActionItemExecutionSubject(task, beginningSubject);

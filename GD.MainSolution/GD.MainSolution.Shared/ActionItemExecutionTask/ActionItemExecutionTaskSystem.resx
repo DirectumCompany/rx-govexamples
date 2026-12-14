@@ -58,12 +58,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Block_28e7cdc6a9a9423b84fff27d006ac548" xml:space="preserve">
-    <value>Prepare draft action item assignment</value>
-  </data>
-  <data name="Property_WasCorrectionsGD" xml:space="preserve">
-    <value>Was corrections</value>
-  </data>
   <data name="Property_DraftActionItemGD" xml:space="preserve">
     <value>Draft action item</value>
   </data>
@@ -72,12 +66,6 @@
   </data>
   <data name="AttachmentGroup_CoverDocumentsGroupInformationMessage" xml:space="preserve">
     <value />
-  </data>
-  <data name="Block_8b0f5a4f55d84b8481617365d6c0149e" xml:space="preserve">
-    <value>Delete draft resolution</value>
-  </data>
-  <data name="Block_8b0f5a4f55d84b8481617365d6c0149e_Property_a5230eec28a14f55a5861eaeaf67d697" xml:space="preserve">
-    <value>Except for prepared on behalf of the addressee</value>
   </data>
   <data name="ControlGroup_ae98972b4d8649b4b20b0e940962659b" xml:space="preserve">
     <value>Main</value>

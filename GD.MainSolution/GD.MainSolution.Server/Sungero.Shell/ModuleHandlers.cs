@@ -54,7 +54,7 @@ namespace GD.MainSolution.Module.Shell.Server
                                // Прочие задания.
                                showOther && (Sungero.Docflow.ApprovalSimpleAssignments.Is(q) || Sungero.Docflow.ApprovalCheckingAssignments.Is(q) || Sungero.RecordManagement.ReviewReworkAssignments.Is(q)) ||
                                // Задания на подготовку проекта поручения.
-                               PrepareDraftActionItemAssignments.Is(q));
+                               GD.MainEDMS.PrepareDraftActionItemAssignments.Is(q));
       
       // Запрос непрочитанных без фильтра.
       if (_filter == null)

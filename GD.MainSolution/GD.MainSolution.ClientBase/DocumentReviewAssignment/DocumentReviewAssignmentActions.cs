@@ -49,15 +49,15 @@ namespace GD.MainSolution.Client
     public override void ActionItemsSent(Sungero.Workflow.Client.ExecuteResultActionArgs e)
     {
       var callBaseAction = true;
-      var task = MainSolution.ActionItemExecutionTasks.As(_obj.Task);
+      var task = GD.MainEDMS.PrepareDraftActionItemTasks.As(_obj.Task);
       if (task != null && GD.CitizenRequests.Requests.Is(_obj.DocumentForReviewGroup.OfficialDocuments.FirstOrDefault()))
       {
         var actionItemTasks = _obj.ResolutionGroup.ActionItemExecutionTasks;
         var resolution = actionItemTasks.Any() ? MainSolution.ActionItemExecutionTasks.As(actionItemTasks.FirstOrDefault()) :
-          MainSolution.Module.CitizenRequests.PublicFunctions.Module.Remote.GetActualActionItemExecutionTask(task);
+          MainSolution.Module.CitizenRequests.PublicFunctions.Module.Remote.GetActualActionItemExecutionTask(task.ParentActionItemTask);
         if (resolution != null)
         {
-          var documents = MainSolution.Functions.ActionItemExecutionTask.CheckActualityLettersForExecution(task, resolution, e);
+          var documents = MainSolution.Functions.ActionItemExecutionTask.CheckActualityLettersForExecution(task.ParentActionItemTask, resolution, e);
           // Выполнить проверки для перенаправления.
           if (!documents.SuccessfullyChecked)
             e.Cancel();
@@ -70,7 +70,7 @@ namespace GD.MainSolution.Client
           // Подписать документы.
           var errorText = CitizenRequests.PublicFunctions.Module.SignatureTransferDocuments(documents.CoverLetter,
                                                                                             documents.CoverNotification,
-                                                                                            task.Assignee);
+                                                                                            task.ParentActionItemTask.Assignee);
           if (!string.IsNullOrEmpty(errorText))
           {
             e.AddError(errorText);
@@ -115,32 +115,31 @@ namespace GD.MainSolution.Client
 
     public override void DraftResApprove(Sungero.Workflow.Client.ExecuteResultActionArgs e)
     {
-      if (ActionItemExecutionTasks.Is(_obj.Task))
+      var task = GD.MainEDMS.PrepareDraftActionItemTasks.As(_obj.Task);
+      if (task != null)
       {
-        var draftActionItem = _obj.ResolutionGroup.ActionItemExecutionTasks.FirstOrDefault();
+        var draftActionItem = GD.MainSolution.ActionItemExecutionTasks.As(_obj.ResolutionGroup.ActionItemExecutionTasks.FirstOrDefault());
         var error = string.Empty;
-        if (GD.MainSolution.ActionItemExecutionTasks.Is(draftActionItem))
+        if (draftActionItem != null)
+        {
           error = PublicFunctions.ActionItemExecutionTask.Remote.CheckDeadlineInResolution(GD.MainSolution.ActionItemExecutionTasks.As(draftActionItem));
-        if (!string.IsNullOrEmpty(error))
-        {
-          e.AddError(error);
-          e.Cancel();
-        }
-        
-        var lockInfo = Locks.GetLockInfo(draftActionItem);
-        if (draftActionItem != null && lockInfo != null && lockInfo.IsLocked)
-        {
-          e.AddError(GD.MainSolution.DocumentReviewAssignments.Resources.ActionItemLockedFormat(lockInfo.OwnerName),
-                     _obj.Info.Actions.OpenActionItemGD);
-          e.Cancel();
-        }
-        var task = MainSolution.ActionItemExecutionTasks.As(_obj.Task);
-        if (GD.CitizenRequests.Requests.Is(task.DocumentsGroup.OfficialDocuments.FirstOrDefault()))
-        {
-          var actionItem = GD.MainSolution.ActionItemExecutionTasks.As(draftActionItem);
-          if (actionItem != null)
+          if (!string.IsNullOrEmpty(error))
           {
-            var documents = MainSolution.Functions.ActionItemExecutionTask.CheckActualityLettersForExecution(task, actionItem, e);
+            e.AddError(error);
+            e.Cancel();
+          }
+          
+          var lockInfo = Locks.GetLockInfo(draftActionItem);
+          if (lockInfo != null && lockInfo.IsLocked)
+          {
+            e.AddError(GD.MainSolution.DocumentReviewAssignments.Resources.ActionItemLockedFormat(lockInfo.OwnerName),
+                       _obj.Info.Actions.OpenActionItemGD);
+            e.Cancel();
+          }
+          
+          if (GD.CitizenRequests.Requests.Is(task.ParentActionItemTask.DocumentsGroup.OfficialDocuments.FirstOrDefault()))
+          {
+            var documents = MainSolution.Functions.ActionItemExecutionTask.CheckActualityLettersForExecution(task.ParentActionItemTask, draftActionItem, e);
             // Выполнить проверки для перенаправления.
             if (!documents.SuccessfullyChecked)
               e.Cancel();
@@ -153,7 +152,7 @@ namespace GD.MainSolution.Client
             // Подписать документы.
             var errorText = CitizenRequests.PublicFunctions.Module.SignatureTransferDocuments(documents.CoverLetter,
                                                                                               documents.CoverNotification,
-                                                                                              task.Assignee);
+                                                                                              task.ParentActionItemTask.Assignee);
             if (!string.IsNullOrEmpty(errorText))
             {
               e.AddError(errorText);
@@ -173,7 +172,7 @@ namespace GD.MainSolution.Client
 
     public override void DraftResRework(Sungero.Workflow.Client.ExecuteResultActionArgs e)
     {
-      if (ActionItemExecutionTasks.Is(_obj.Task))
+      if (GD.MainEDMS.PrepareDraftActionItemTasks.Is(_obj.Task))
       {
         // Проверить наличие замечаний в тексте.
         if (string.IsNullOrWhiteSpace(_obj.ActiveText))
@@ -189,17 +188,6 @@ namespace GD.MainSolution.Client
     public override bool CanDraftResRework(Sungero.Workflow.Client.CanExecuteResultActionArgs e)
     {
       return base.CanDraftResRework(e);
-    }
-
-    public override void Forward(Sungero.Workflow.Client.ExecuteResultActionArgs e)
-    {
-      base.Forward(e);
-    }
-
-    public override bool CanForward(Sungero.Workflow.Client.CanExecuteResultActionArgs e)
-    {
-      var isActionItemExecutionTask = ActionItemExecutionTasks.Is(_obj.Task);
-      return !isActionItemExecutionTask && base.CanForward(e);
     }
 
   }

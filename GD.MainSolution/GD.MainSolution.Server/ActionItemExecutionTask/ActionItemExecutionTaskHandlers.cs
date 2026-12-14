@@ -20,6 +20,13 @@ namespace GD.MainSolution
   partial class ActionItemExecutionTaskServerHandlers
   {
 
+    public override void BeforeAbort(Sungero.Workflow.Server.BeforeAbortEventArgs e)
+    {
+      Functions.ActionItemExecutionTask.AbortPrepareActionItemTasks(_obj);
+      
+      base.BeforeAbort(e);
+    }
+
     public override void BeforeStart(Sungero.Workflow.Server.BeforeStartEventArgs e)
     {
       // Заглушка для обхода падения при отправке в работу проекта, подготовленного в рамках задачи на исполнение поручения.
