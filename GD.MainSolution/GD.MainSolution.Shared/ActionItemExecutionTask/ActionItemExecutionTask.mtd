@@ -11,9 +11,9 @@
       "Constraints": [],
       "IsAncestorMetadata": true,
       "Overridden": [
+        "Description",
         "HandledEvents",
-        "Title",
-        "Description"
+        "Title"
       ],
       "Versions": []
     },
@@ -25,9 +25,9 @@
       "IsAncestorMetadata": true,
       "NeedLoadFromParent": true,
       "Overridden": [
+        "Description",
         "PreviousGroupId",
-        "Title",
-        "Description"
+        "Title"
       ],
       "PreviousGroupId": "804f50fe-f3da-411b-bb2e-e5373936e029",
       "Versions": []
@@ -40,9 +40,9 @@
       "IsAncestorMetadata": true,
       "NeedLoadFromParent": true,
       "Overridden": [
+        "Description",
         "PreviousGroupId",
-        "Title",
-        "Description"
+        "Title"
       ],
       "Versions": []
     },
@@ -52,9 +52,9 @@
       "Constraints": [],
       "IsAncestorMetadata": true,
       "Overridden": [
+        "Description",
         "PreviousGroupId",
-        "Title",
-        "Description"
+        "Title"
       ],
       "PreviousGroupId": "13a98dcd-c5ec-4fd0-a682-424613f615d4",
       "Versions": []
@@ -474,24 +474,13 @@
           "RowNumber": 9,
           "RowSpan": 1,
           "Settings": []
-        },
-        {
-          "$type": "Sungero.Metadata.ControlMetadata, Sungero.Metadata",
-          "NameGuid": "c1a60cc8-27c8-4277-870b-59b5ae30a806",
-          "Name": "AssignmentClassificationGDGD",
-          "ColumnNumber": 0,
-          "ColumnSpan": 1,
-          "ParentGuid": "ae98972b-4d86-49b4-b20b-0e940962659b",
-          "RowNumber": 6,
-          "RowSpan": 1,
-          "Settings": []
         }
       ],
       "IsAncestorMetadata": true,
       "Overridden": [
-        "UseAncestorControls",
+        "Controls",
         "SettingsResourceKey",
-        "Controls"
+        "UseAncestorControls"
       ],
       "Versions": []
     }

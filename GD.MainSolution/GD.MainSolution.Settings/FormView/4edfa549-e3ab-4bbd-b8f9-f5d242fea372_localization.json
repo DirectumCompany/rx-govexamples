@@ -1,0 +1,15 @@
+{
+  "Description": {},
+  "FooterGD_ActiveEmptyText_e1db87baea3949bf934a7768427cb801": {
+    "en-US": "Type the action item text…",
+    "ru-RU": "Введите текст поручения…"
+  },
+  "Name": {
+    "en-US": "Task to execute action item",
+    "ru-RU": "Задача на исполнение поручения"
+  },
+  "TaskGroupGD_Caption_ae98972b4d8649b4b20b0e940962659b": {
+    "en-US": "Main",
+    "ru-RU": "Основное"
+  }
+}

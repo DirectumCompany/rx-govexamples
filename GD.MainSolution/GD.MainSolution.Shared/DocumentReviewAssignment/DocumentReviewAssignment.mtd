@@ -74,8 +74,8 @@
       "IsAncestorMetadata": true,
       "IsRequired": true,
       "Overridden": [
-        "Title",
-        "Description"
+        "Description",
+        "Title"
       ]
     },
     {
@@ -84,8 +84,8 @@
       "Constraints": [],
       "IsAncestorMetadata": true,
       "Overridden": [
-        "Title",
-        "Description"
+        "Description",
+        "Title"
       ]
     },
     {
@@ -94,8 +94,8 @@
       "Constraints": [],
       "IsAncestorMetadata": true,
       "Overridden": [
-        "Title",
-        "Description"
+        "Description",
+        "Title"
       ]
     },
     {
@@ -104,8 +104,8 @@
       "Constraints": [],
       "IsAncestorMetadata": true,
       "Overridden": [
-        "Title",
-        "Description"
+        "Description",
+        "Title"
       ]
     }
   ],

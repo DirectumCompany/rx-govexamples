@@ -110,6 +110,7 @@
   "PublicStructures": [],
   "ResourceInterfaceAssemblyName": "Sungero.Domain.Interfaces",
   "ResourceInterfaceNamespace": "GD.MainSolution.Module.CitizenRequests",
+  "ResourcesKeys": [],
   "SpecialFolders": [
     {
       "NameGuid": "773c9ebe-31da-4780-a803-ac4402a23a40",
@@ -149,7 +150,7 @@
       ]
     }
   ],
-  "Version": "26.2.1.0",
+  "Version": "26.3.1.0",
   "Widgets": [],
   "Versions": [
     {

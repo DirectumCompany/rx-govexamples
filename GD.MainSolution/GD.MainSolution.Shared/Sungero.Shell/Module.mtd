@@ -18,6 +18,7 @@
   "PublicStructures": [],
   "ResourceInterfaceAssemblyName": "Sungero.Domain.Interfaces",
   "ResourceInterfaceNamespace": "GD.MainSolution.Module.Shell",
+  "ResourcesKeys": [],
   "SpecialFolders": [
     {
       "NameGuid": "1ead1abe-1b7e-4833-9e01-ee7f8404537a",
@@ -33,8 +34,8 @@
       "IsViewSettingsByFolder": true,
       "NeedShowMarkedCount": true,
       "Overridden": [
-        "HandledEvents",
-        "FolderViewUuid"
+        "FolderViewUuid",
+        "HandledEvents"
       ],
       "Versions": []
     },
@@ -205,7 +206,7 @@
       ]
     }
   ],
-  "Version": "26.2.1.4",
+  "Version": "26.3.1.5",
   "Widgets": [],
   "Versions": [
     {
