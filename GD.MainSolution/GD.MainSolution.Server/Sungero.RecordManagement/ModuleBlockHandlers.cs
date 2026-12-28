@@ -37,9 +37,6 @@ namespace GD.MainSolution.Module.RecordManagement.Server.RecordManagementBlocks
                                                                                                                                         prepareActionItemTask.ParentActionItemTask.Assignee);
         if (executionAssignment != null)
           executionAssignment.HideAssignmentGD = true;
-
-        if (assignment.ResolutionGroup.ActionItemExecutionTasks.Any())
-          CitizenRequests.PublicFunctions.Module.AddDraftResolutionDocumentForExecution(assignment);
       }
     }
 

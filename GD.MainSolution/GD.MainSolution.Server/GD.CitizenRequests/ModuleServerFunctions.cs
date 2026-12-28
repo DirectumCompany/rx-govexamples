@@ -9,27 +9,6 @@ namespace GD.MainSolution.Module.CitizenRequests.Server
   partial class ModuleFunctions
   {
     /// <summary>
-    /// Сформировать отчет проект резолюции.
-    /// </summary>
-    /// <param name="task">Задача.</param>
-    [Public]
-    public virtual void AddDraftResolutionDocumentForExecution(Sungero.RecordManagement.IDocumentReviewAssignment assignment)
-    {
-      var documentForReview = assignment.DocumentForReviewGroup.OfficialDocuments.FirstOrDefault();
-      if (GD.CitizenRequests.Requests.Is(documentForReview))
-      {
-        var actionItem = GD.GovernmentSolution.ActionItemExecutionTasks.As(assignment.ResolutionGroup.ActionItemExecutionTasks.FirstOrDefault());
-        var currentReport = Sungero.Docflow.OfficialDocuments.As(assignment.OtherGroup.All.FirstOrDefault());
-        var addressee = Sungero.Company.Employees.As(assignment.Performer);
-
-        var report = GD.CitizenRequests.PublicFunctions.Module.AddDraftResolutionDocument(assignment.Task, documentForReview,         
-                                                                                            actionItem, currentReport, addressee);
-        // Добавить отчет в группу вложений Дополнительно, если его там нет.
-        if (currentReport == null && report != null)
-          assignment.OtherGroup.All.Add(report);
-      }
-    }
-    /// <summary>
     /// Получить активное задание на исполнение поручений по документу.
     /// </summary>
     /// <param name="task">Задача на исполненеие.</param>
