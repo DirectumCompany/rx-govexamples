@@ -11,22 +11,19 @@ namespace GD.MainEDMS.Client
   {
     public virtual void CreateCoverLettersForTransfer(Sungero.Domain.Client.ExecuteActionArgs e)
     {
-      var resolution = GD.MainEDMS.PrepareDraftActionItemTasks.As(_obj.Task).ParentActionItemTask;
-      if (resolution != null)
+      var prepareDraftActionItemTask = GD.MainEDMS.PrepareDraftActionItemTasks.As(_obj.Task);
+      if (prepareDraftActionItemTask.ParentActionItemTask != null)
       {
-        var coverLetterAndTransferNotificationTemplates = MainSolution.Module.CitizenRequests.PublicFunctions.Module.GetCoverLetterAndTransferNotificationTemplatesByActionItem(resolution);
-        if (coverLetterAndTransferNotificationTemplates == null)
-          return;
+        var documents = GD.MainEDMS.PublicFunctions.PrepareDraftActionItemTask.CreateUpdateCoverLetterAndTransferNotification(prepareDraftActionItemTask, e);
         
-        var actionItem = MainSolution.ActionItemExecutionTasks.As(_obj.DraftActionItemGroup.ActionItemExecutionTasks.FirstOrDefault());
-        var coverLetter = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.CreateCoverLetterForExecution(resolution, actionItem, e, coverLetterAndTransferNotificationTemplates.CoverLetterTemplate);
+        var coverLetter = documents.CoverLetter;
         if (coverLetter != null && !_obj.CoverDocumentsGroup.OfficialDocuments.Contains(coverLetter))
         {
           _obj.CoverDocumentsGroup.OfficialDocuments.Add(coverLetter);
           _obj.Save();
         }
         
-        var notificationTransfer = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.CreateTransferNotificationForExecution(resolution, actionItem, e, coverLetterAndTransferNotificationTemplates.TransferNotificationTemplate);
+        var notificationTransfer = documents.CoverNotification;
         if (notificationTransfer != null && !_obj.CoverDocumentsGroup.OfficialDocuments.Contains(notificationTransfer))
         {
           _obj.CoverDocumentsGroup.OfficialDocuments.Add(notificationTransfer);
@@ -107,13 +104,13 @@ namespace GD.MainEDMS.Client
       
       if (CitizenRequests.Requests.Is(_obj.MainDocumentGroup.OfficialDocuments.FirstOrDefault()))
       {
-        var task = PrepareDraftActionItemTasks.As(_obj.Task).ParentActionItemTask;
+        var prepareDraftActionItemTask = PrepareDraftActionItemTasks.As(_obj.Task);
         var actionItemTasks = _obj.DraftActionItemGroup.ActionItemExecutionTasks;
         var resolution = actionItemTasks.Any() ? MainSolution.ActionItemExecutionTasks.As(actionItemTasks.FirstOrDefault()) :
-          MainSolution.Module.CitizenRequests.PublicFunctions.Module.Remote.GetActualActionItemExecutionTask(task);
+          MainSolution.Module.CitizenRequests.PublicFunctions.Module.Remote.GetActualActionItemExecutionTask(prepareDraftActionItemTask.ParentActionItemTask);
         if (resolution != null)
         {
-          var documents = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.CheckActualityLettersForExecution(task, resolution, e);
+          var documents = GD.MainEDMS.PublicFunctions.PrepareDraftActionItemTask.CheckActualityLettersForExecution(prepareDraftActionItemTask, resolution, e);
           // Выполнить проверки для перенаправления.
           if (!documents.SuccessfullyChecked)
             e.Cancel();
@@ -126,7 +123,7 @@ namespace GD.MainEDMS.Client
           // Подписать документы.
           var errorText = CitizenRequests.PublicFunctions.Module.SignatureTransferDocuments(documents.CoverLetter,
                                                                                             documents.CoverNotification,
-                                                                                            task.Assignee);
+                                                                                            prepareDraftActionItemTask.ParentActionItemTask.Assignee);
           if (!string.IsNullOrEmpty(errorText))
           {
             e.AddError(errorText);
@@ -210,11 +207,11 @@ namespace GD.MainEDMS.Client
       if (CitizenRequests.Requests.Is(_obj.MainDocumentGroup.OfficialDocuments.FirstOrDefault()))
       {
         // Выполнить проверки для перенаправления.
-        var task = PrepareDraftActionItemTasks.As(_obj.Task).ParentActionItemTask;
+        var prepareDraftActionItemTask = PrepareDraftActionItemTasks.As(_obj.Task);
         var actionItemTasks = _obj.DraftActionItemGroup.ActionItemExecutionTasks;
         var resolution = actionItemTasks.Any() ? MainSolution.ActionItemExecutionTasks.As(actionItemTasks.FirstOrDefault()) :
-          GD.MainSolution.Module.CitizenRequests.PublicFunctions.Module.Remote.GetActualActionItemExecutionTask(task);
-        var documents = GD.MainSolution.PublicFunctions.ActionItemExecutionTask.CheckActualityLettersForExecution(task, resolution, e);
+          GD.MainSolution.Module.CitizenRequests.PublicFunctions.Module.Remote.GetActualActionItemExecutionTask(prepareDraftActionItemTask.ParentActionItemTask);
+        var documents = GD.MainEDMS.PublicFunctions.PrepareDraftActionItemTask.CheckActualityLettersForExecution(prepareDraftActionItemTask, resolution, e);
         
         if (resolution != null && !documents.SuccessfullyChecked)
           e.Cancel();
