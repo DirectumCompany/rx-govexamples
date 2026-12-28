@@ -17,22 +17,18 @@ namespace GD.MainSolution.Client
         return;
       }
 
-      var resolution = MainSolution.ActionItemExecutionTasks.As(_obj.Task);
-      if (resolution != null)
+      var prepareDraftActionItemTask = GD.MainEDMS.PrepareDraftActionItemTasks.As(_obj.Task);
+      if (prepareDraftActionItemTask.ParentActionItemTask != null)
       {
-        var coverLetterAndTransferNotificationTemplates = MainSolution.Module.CitizenRequests.PublicFunctions.Module.GetCoverLetterAndTransferNotificationTemplatesByActionItem(resolution);
-        if (coverLetterAndTransferNotificationTemplates == null)
-          return;
-        
-        var actionItem = MainSolution.ActionItemExecutionTasks.As(_obj.ResolutionGroup.ActionItemExecutionTasks.FirstOrDefault());
-        var coverLetter = MainSolution.Functions.ActionItemExecutionTask.CreateCoverLetterForExecution(resolution, actionItem, e, coverLetterAndTransferNotificationTemplates.CoverLetterTemplate);
+        var documents = GD.MainEDMS.PublicFunctions.PrepareDraftActionItemTask.CreateUpdateCoverLetterAndTransferNotification(prepareDraftActionItemTask, e);
+        var coverLetter = documents.CoverLetter;
         if (coverLetter != null && !_obj.CoverDocumentsGroup.OfficialDocuments.Contains(coverLetter))
         {
           _obj.CoverDocumentsGroup.OfficialDocuments.Add(coverLetter);
           _obj.Save();
         }
         
-        var notificationTransfer = MainSolution.Functions.ActionItemExecutionTask.CreateTransferNotificationForExecution(resolution, actionItem, e, coverLetterAndTransferNotificationTemplates.TransferNotificationTemplate);
+        var notificationTransfer = documents.CoverNotification;
         if (notificationTransfer != null && !_obj.CoverDocumentsGroup.OfficialDocuments.Contains(notificationTransfer))
         {
           _obj.CoverDocumentsGroup.OfficialDocuments.Add(notificationTransfer);
@@ -57,7 +53,7 @@ namespace GD.MainSolution.Client
           MainSolution.Module.CitizenRequests.PublicFunctions.Module.Remote.GetActualActionItemExecutionTask(task.ParentActionItemTask);
         if (resolution != null)
         {
-          var documents = MainSolution.Functions.ActionItemExecutionTask.CheckActualityLettersForExecution(task.ParentActionItemTask, resolution, e);
+          var documents = GD.MainEDMS.PublicFunctions.PrepareDraftActionItemTask.CheckActualityLettersForExecution(task, resolution, e);
           // Выполнить проверки для перенаправления.
           if (!documents.SuccessfullyChecked)
             e.Cancel();
@@ -139,7 +135,7 @@ namespace GD.MainSolution.Client
           
           if (GD.CitizenRequests.Requests.Is(task.ParentActionItemTask.DocumentsGroup.OfficialDocuments.FirstOrDefault()))
           {
-            var documents = MainSolution.Functions.ActionItemExecutionTask.CheckActualityLettersForExecution(task.ParentActionItemTask, draftActionItem, e);
+            var documents = GD.MainEDMS.PublicFunctions.PrepareDraftActionItemTask.CheckActualityLettersForExecution(task, draftActionItem, e);
             // Выполнить проверки для перенаправления.
             if (!documents.SuccessfullyChecked)
               e.Cancel();

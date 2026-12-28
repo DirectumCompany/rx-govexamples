@@ -175,6 +175,74 @@
       "PreviousPropertyGuid": "3364c324-c4c4-4ccb-a81c-53653255a022"
     }
   ],
+  "PublicFunctions": [
+    {
+      "Name": "CheckActualityLettersForExecution",
+      "Parameters": [
+        {
+          "Name": "prepareDraftActionItemTask",
+          "ParameterType": "global::GD.MainEDMS.IPrepareDraftActionItemTask",
+          "ParameterTypeFullName": "GD.MainEDMS.IPrepareDraftActionItemTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "resolution",
+          "ParameterType": "global::GD.GovernmentSolution.IActionItemExecutionTask",
+          "ParameterTypeFullName": "GD.GovernmentSolution.IActionItemExecutionTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "eventArgs",
+          "ParameterType": "Sungero.Domain.Client.ExecuteActionArgs"
+        }
+      ],
+      "Placement": "Client",
+      "ReturnType": "global::GD.GovernmentSolution.Structures.RecordManagement.DocumentReviewTask.ICoverDocuments",
+      "ReturnTypeFullName": "GD.GovernmentSolution.Structures.RecordManagement.DocumentReviewTask.ICoverDocuments"
+    },
+    {
+      "Name": "CreateUpdateCoverLetterAndTransferNotification",
+      "Parameters": [
+        {
+          "Name": "prepareDraftActionItemTask",
+          "ParameterType": "global::GD.MainEDMS.IPrepareDraftActionItemTask",
+          "ParameterTypeFullName": "GD.MainEDMS.IPrepareDraftActionItemTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "eventArgs",
+          "ParameterType": "Sungero.Domain.Client.ExecuteActionArgs"
+        },
+        {
+          "Name": "needUpdateCoverLetter",
+          "ParameterType": "global::System.Boolean",
+          "ParameterTypeFullName": "System.Boolean"
+        },
+        {
+          "Name": "needUpdateTransferNotification",
+          "ParameterType": "global::System.Boolean",
+          "ParameterTypeFullName": "System.Boolean"
+        }
+      ],
+      "Placement": "Client",
+      "ReturnType": "global::GD.GovernmentSolution.Structures.RecordManagement.DocumentReviewTask.ICoverDocuments",
+      "ReturnTypeFullName": "GD.GovernmentSolution.Structures.RecordManagement.DocumentReviewTask.ICoverDocuments"
+    },
+    {
+      "Name": "CreateUpdateCoverLetterAndTransferNotification",
+      "Parameters": [
+        {
+          "Name": "prepareDraftActionItemTask",
+          "ParameterType": "global::GD.MainEDMS.IPrepareDraftActionItemTask",
+          "ParameterTypeFullName": "GD.MainEDMS.IPrepareDraftActionItemTask, Sungero.Domain.Interfaces"
+        },
+        {
+          "Name": "eventArgs",
+          "ParameterType": "Sungero.Domain.Client.ExecuteActionArgs"
+        }
+      ],
+      "Placement": "Client",
+      "ReturnType": "global::GD.GovernmentSolution.Structures.RecordManagement.DocumentReviewTask.ICoverDocuments",
+      "ReturnTypeFullName": "GD.GovernmentSolution.Structures.RecordManagement.DocumentReviewTask.ICoverDocuments"
+    }
+  ],
   "PublicStructures": [],
   "ResourcesKeys": [
     "PrepareDraftActionItemAssignmentDefaultSubject",

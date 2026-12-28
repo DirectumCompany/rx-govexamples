@@ -67,6 +67,9 @@
       "PreviousItemId": "6612c40d-21b4-4141-9365-53bad0270059"
     }
   ],
+  "HandledEvents": [
+    "InitializingServer"
+  ],
   "Importance": "Medium",
   "InterfaceAssemblyName": "Sungero.Domain.Interfaces",
   "InterfaceNamespace": "GD.MainEDMS",
